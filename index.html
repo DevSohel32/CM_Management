@@ -4,61 +4,222 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Garment SMV Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        brand: '#2e7cc3',
-                        'brand-dark': '#1e5aa8',
-                        page: '#edf3f8',
-                        band: '#d8e9f7',
-                        rowhi: '#d9eaf8',
-                        tblhead: '#e4eef7',
-                        greenband: '#e0f2e5',
-                        total: '#1f9e4b'
-                    }
-                }
-            }
-        };
-    </script>
+    <script src="tailwind.config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="bg-page text-slate-800 antialiased">
-    <header class="bg-brand-dark text-white">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
-            <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
-                <path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0Z" />
-            </svg>
-            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Garment SMV Calculator</h1>
-        </div>
-    </header>
+<body class="text-slate-800 antialiased">
+    <div class="lg:flex min-h-screen">
+        <aside id="sidebar"
+            class="fixed lg:static inset-y-0 left-0 z-40 w-64 glass flex flex-col -translate-x-full lg:translate-x-0 transition-transform duration-200">
+            <div class="flex items-center gap-3 px-5 py-4 border-b border-white/70">
+                <svg class="w-7 h-7 text-brand-dark shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                    <path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0Z" />
+                </svg>
+                <span class="text-lg font-bold text-brand-dark">CM Management</span>
+                <button id="sidebarClose" class="ml-auto lg:hidden text-slate-500 hover:text-slate-800" aria-label="Close menu">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex-1 p-3 flex flex-col gap-1 text-[15px] font-medium">
+                <a href="#" data-view="dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-brand/10 text-brand-dark font-semibold">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 3.75A.75.75 0 0 1 3.75 3h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm0 8A.75.75 0 0 1 3.75 11h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm8-8A.75.75 0 0 1 11.75 3h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm0 8a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Z" />
+                    </svg>
+                    Dashboard
+                </a>
+                <a href="#" data-view="calculator" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M4 3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2H4Zm1.5 3.5h9a.75.75 0 0 1 0 1.5h-9a.75.75 0 0 1 0-1.5Zm-1 4a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-1.5Zm4.5 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-1.5Zm4.5 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v4a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-4Zm-9 3a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-1Zm4.5 0a.75.75 0 0 1 .75-.75h1.5a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1-.75-.75v-1Z" />
+                    </svg>
+                    SMV Calculator
+                </a>
+                <a href="#" data-view="products" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 1.75a.75.75 0 0 1 .37.1l6.5 3.5a.75.75 0 0 1-.74 1.3L10 3.35 3.87 6.65a.75.75 0 0 1-.74-1.3l6.5-3.5a.75.75 0 0 1 .37-.1ZM3 8.25A.75.75 0 0 1 3.75 7.5h12.5a.75.75 0 0 1 0 1.5H15.5v6h.75a.75.75 0 0 1 0 1.5h-12.5a.75.75 0 0 1 0-1.5h.75v-6h-.75A.75.75 0 0 1 3 8.25ZM6 9v6h2V9H6Zm4 0v6h2V9h-2Zm4 0v6h2V9h-2Z" />
+                    </svg>
+                    Products
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 2a.75.75 0 0 1 .75.75v.5h3.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75v-12a.75.75 0 0 1 .75-.75h3.25v-.5A.75.75 0 0 1 10 2ZM7 6.75a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5H7Z" />
+                    </svg>
+                    Orders
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.5 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1.5 15.25A3.25 3.25 0 0 1 4.75 12h4.5a3.25 3.25 0 0 1 3.25 3.25v.5a2.25 2.25 0 0 1-2.25 2.25H3.75a2.25 2.25 0 0 1-2.25-2.25v-.5Zm12.6.5a3.7 3.7 0 0 0-.15-.85 2.8 2.8 0 0 0-.25-.55 3.23 3.23 0 0 1 1.8-.35h1a2.75 2.75 0 0 1 2.75 2.75v.5c0 .69-.56 1.25-1.25 1.25h-4c.02-.15.05-.3.05-.45v-.3Z" />
+                    </svg>
+                    Buyers
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M12 2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4Zm-8 7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h1Zm13-4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1Z" />
+                    </svg>
+                    Reports
+                </a>
+                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                    <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M7.84 1.8a.75.75 0 0 1 .74-.66h2.84a.75.75 0 0 1 .74.66l.18 1.4c.33.11.65.24.95.4l1.29-.6a.75.75 0 0 1 .9.21l1.42 2.45a.75.75 0 0 1-.16.94l-1.12.93c.03.22.05.44.05.67s-.02.45-.05.66l1.12.94c.24.2.34.51.25.8l-.03.14-1.42 2.45a.75.75 0 0 1-.9.21l-1.3-.6c-.3.16-.6.29-.94.4l-.18 1.4a.75.75 0 0 1-.74.66H8.58a.75.75 0 0 1-.74-.66l-.18-1.4a5.6 5.6 0 0 1-.94-.4l-1.3.6a.75.75 0 0 1-.89-.21L3.1 10.88a.75.75 0 0 1 .16-.94l1.12-.93a5.6 5.6 0 0 1 0-1.33L3.26 6.75a.75.75 0 0 1-.16-.94L4.53 3.36a.75.75 0 0 1 .9-.21l1.29.6c.3-.16.6-.29.94-.4l.18-1.54ZM10 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" clip-rule="evenodd" />
+                    </svg>
+                    Settings
+                </a>
+            </nav>
+        </aside>
+        <div id="sidebarOverlay" class="hidden fixed inset-0 bg-black/40 z-30 lg:hidden"></div>
 
-    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-        <div class="flex flex-wrap items-center gap-4">
+        <div class="flex-1 min-w-0 lg:h-screen lg:flex lg:flex-col lg:overflow-hidden">
+            <header class="bg-gradient-to-r from-[#1e3a8a] to-brand text-white shadow-lg shadow-blue-900/20">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
+                    <button id="menuBtn" class="lg:hidden -ml-1 p-1" aria-label="Open menu">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                        <path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0Z" />
+                    </svg>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Garment SMV Calculator</h1>
+                </div>
+            </header>
+
+            <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 w-full lg:flex-1 lg:min-h-0 lg:flex lg:flex-col">
+        <div id="dashboardView" class="lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            <h2 class="text-xl font-bold mb-5">Dashboard Overview</h2>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 1.75a.75.75 0 0 1 .37.1l6.5 3.5a.75.75 0 0 1-.74 1.3L10 3.35 3.87 6.65a.75.75 0 0 1-.74-1.3l6.5-3.5a.75.75 0 0 1 .37-.1ZM3 8.25A.75.75 0 0 1 3.75 7.5h12.5a.75.75 0 0 1 0 1.5H15.5v6h.75a.75.75 0 0 1 0 1.5h-12.5a.75.75 0 0 1 0-1.5h.75v-6h-.75A.75.75 0 0 1 3 8.25ZM6 9v6h2V9H6Zm4 0v6h2V9h-2Zm4 0v6h2V9h-2Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Products</div>
+                        <div id="kpiProducts" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3 3.75A.75.75 0 0 1 3.75 3h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm8 0a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5ZM3 11.75a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Zm8 0a.75.75 0 0 1 .75-.75h4.5a.75.75 0 0 1 .75.75v4.5a.75.75 0 0 1-.75.75h-4.5a.75.75 0 0 1-.75-.75v-4.5Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Total Parts</div>
+                        <div id="kpiParts" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M3.5 4a.75.75 0 0 0 0 1.5h13a.75.75 0 0 0 0-1.5h-13Zm0 5a.75.75 0 0 0 0 1.5h13a.75.75 0 0 0 0-1.5h-13Zm0 5a.75.75 0 0 0 0 1.5h13a.75.75 0 0 0 0-1.5h-13Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Total Processes</div>
+                        <div id="kpiProcesses" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Avg SMV / Product</div>
+                        <div id="kpiAvgSmv" class="text-2xl font-bold">0.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-5 mt-5">
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Total SMV by Product</h3>
+                    <div class="p-4">
+                        <div class="relative h-72"><canvas id="smvBarChart"></canvas></div>
+                    </div>
+                </section>
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <div class="card-head text-white px-4 py-2.5 flex items-center justify-between gap-3">
+                        <h3 class="font-bold text-[17px]">Part SMV Share</h3>
+                        <select id="doughnutProduct" class="bg-white/80 text-slate-700 text-sm font-medium rounded-lg px-2 py-1 cursor-pointer"></select>
+                    </div>
+                    <div class="p-4">
+                        <div class="relative h-72"><canvas id="partDoughnut"></canvas></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Daily Production Trend <span class="font-normal text-sm opacity-80">(Demo)</span></h3>
+                    <div class="p-4">
+                        <div class="relative h-64"><canvas id="outputLineChart"></canvas></div>
+                    </div>
+                </section>
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Product SMV Overview</h3>
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-[15px]">
+                            <thead>
+                                <tr class="bg-tblhead text-slate-700">
+                                    <th class="text-left font-semibold px-4 py-2.5">Product</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Parts</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Processes</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Total SMV</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Target / hr</th>
+                                </tr>
+                            </thead>
+                            <tbody id="overviewTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
+        <div id="productsView" class="hidden lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+                <h2 class="text-xl font-bold">Products</h2>
+                <span id="productsCount" class="bg-brand/10 text-brand-dark text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
+                <button id="resetDataBtn" class="ml-auto text-sm font-semibold text-slate-500 hover:text-red-600">Reset Data</button>
+                <button id="addProductBtn" class="btn-primary text-white font-semibold text-sm px-4 py-2 rounded-xl">+ Add Product</button>
+            </div>
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </div>
+
+        <div id="calculatorView" class="hidden lg:min-h-0 lg:overflow-hidden lg:flex-1">
+        <div class="lg:h-full lg:flex lg:flex-col">
+        <div class="flex flex-wrap items-center gap-4 shrink-0">
             <div class="flex items-center gap-4">
                 <label for="productSelect" class="text-lg font-bold">Product</label>
                 <div class="relative">
                     <select id="productSelect"
-                        class="appearance-none w-64 bg-white border border-slate-300 rounded-md pl-4 pr-10 py-2 text-base font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer"></select>
+                        class="appearance-none w-64 bg-white/70 backdrop-blur border border-white/70 shadow-sm rounded-xl pl-4 pr-10 py-2 text-base font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer"></select>
                     <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
                     </svg>
                 </div>
             </div>
             <button id="resetBtn"
-                class="ml-auto bg-white border border-brand text-brand-dark font-semibold text-sm px-4 py-2 rounded-md hover:bg-blue-50">Reset</button>
+                class="ml-auto bg-white/70 backdrop-blur border border-brand/40 text-brand-dark font-semibold text-sm px-4 py-2 rounded-xl hover:bg-white">Reset</button>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.9fr_1.4fr] gap-5 mt-6">
-            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                <h2 id="partsHeader" class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]"></h2>
-                <div id="partsList" class="p-3 flex flex-col gap-1"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.9fr_1.4fr] gap-5 mt-6 lg:flex-1 lg:min-h-0 lg:auto-rows-fr">
+            <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col lg:min-h-0">
+                <h2 id="partsHeader" class="card-head text-white font-bold px-4 py-2.5 text-[17px] shrink-0"></h2>
+                <div id="partsList" class="p-3 flex flex-col gap-1 flex-1 min-h-0 overflow-y-auto"></div>
             </section>
 
-            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                <h2 id="processHeader" class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]"></h2>
-                <div class="flex-1 overflow-x-auto">
+            <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col lg:min-h-0">
+                <h2 id="processHeader" class="card-head text-white font-bold px-4 py-2.5 text-[17px] shrink-0"></h2>
+                <div class="flex-1 min-h-0 overflow-auto">
                     <table class="w-full text-[15px]">
                         <thead>
                             <tr class="bg-tblhead text-slate-700">
@@ -69,15 +230,15 @@
                         <tbody id="processTable"></tbody>
                     </table>
                 </div>
-                <div class="bg-band px-4 py-3 flex items-baseline justify-end gap-2">
+                <div class="bg-brand/10 px-4 py-3 flex items-baseline justify-end gap-2">
                     <span id="partSmvLabel" class="font-medium text-slate-800"></span>
-                    <span id="partSmvValue" class="text-brand-dark font-bold text-xl"></span>
+                    <span id="partSmvValue" class="text-brand-dark font-bold text-xl tabular-nums"></span>
                 </div>
             </section>
 
-            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
-                <h2 class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]">SMV Summary</h2>
-                <div class="flex-1 overflow-x-auto">
+            <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col lg:min-h-0">
+                <h2 class="card-head text-white font-bold px-4 py-2.5 text-[17px] shrink-0">SMV Summary</h2>
+                <div class="flex-1 min-h-0 overflow-auto">
                     <table class="w-full text-[15px]">
                         <thead>
                             <tr class="bg-tblhead text-slate-700">
@@ -88,421 +249,50 @@
                         <tbody id="summaryTable"></tbody>
                     </table>
                 </div>
-                <div class="bg-greenband px-4 py-3 flex items-center justify-between gap-2">
+                <div class="bg-emerald-500/15 px-4 py-3 flex items-center justify-between gap-2">
                     <span class="font-bold text-lg">Total SMV:</span>
-                    <span id="totalSmv" class="bg-total text-white font-bold text-lg px-4 py-1 rounded-md">0.00</span>
+                    <span id="totalSmv" class="bg-gradient-to-r from-emerald-500 to-green-600 shadow-md shadow-emerald-500/30 text-white font-bold text-lg px-4 py-1 rounded-xl tabular-nums">0.00</span>
                 </div>
             </section>
         </div>
-    </main>
+        </div>
+        </div>
+            </main>
+        </div>
+    </div>
 
-    <script>
-        const PRODUCTS = {
-            'Shirt': [
-                { name: 'Collar', processes: [
-                    { name: 'Collar Mark', smv: 0.40 },
-                    { name: 'Collar Make', smv: 0.50 },
-                    { name: 'Collar Excess Cut & Turn', smv: 0.35 },
-                    { name: 'Collar 1/16 Top STC', smv: 0.40 },
-                    { name: 'Collar 1/4 Top STC', smv: 0.35 }
-                ]},
-                { name: 'Cuff', processes: [
-                    { name: 'Cuff Mark', smv: 0.30 },
-                    { name: 'Cuff Make', smv: 0.45 },
-                    { name: 'Cuff Top STC', smv: 0.35 },
-                    { name: 'Button Hole', smv: 0.25 }
-                ]},
-                { name: 'Box & Button Plate', processes: [
-                    { name: 'Plate Mark', smv: 0.25 },
-                    { name: 'Plate Make', smv: 0.40 },
-                    { name: 'Plate Attach', smv: 0.35 },
-                    { name: 'Button Hole', smv: 0.30 }
-                ]},
-                { name: 'Front Pocket', processes: [
-                    { name: 'Pocket Mark', smv: 0.20 },
-                    { name: 'Pocket Make', smv: 0.35 },
-                    { name: 'Pocket Attach', smv: 0.40 }
-                ]},
-                { name: 'Flap', processes: [
-                    { name: 'Flap Mark', smv: 0.20 },
-                    { name: 'Flap Make', smv: 0.30 },
-                    { name: 'Flap Attach', smv: 0.30 }
-                ]},
-                { name: 'Back Part', processes: [
-                    { name: 'Back Join', smv: 0.40 },
-                    { name: 'Back Pleat', smv: 0.35 },
-                    { name: 'Yoke Attach', smv: 0.45 }
-                ]},
-                { name: 'Sleeve Placket', processes: [
-                    { name: 'Placket Mark', smv: 0.25 },
-                    { name: 'Placket Make', smv: 0.40 },
-                    { name: 'Placket Attach', smv: 0.35 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Shoulder Join', smv: 0.45 },
-                    { name: 'Sleeve Attach', smv: 0.50 },
-                    { name: 'Side Seam', smv: 0.55 },
-                    { name: 'Bottom Hem', smv: 0.40 },
-                    { name: 'Collar Attach', smv: 0.50 },
-                    { name: 'Cuff Attach', smv: 0.45 },
-                    { name: 'Button Attach', smv: 0.35 }
-                ]}
-            ],
-            'Polo Shirt': [
-                { name: 'Collar', processes: [
-                    { name: 'Collar Make', smv: 0.45 },
-                    { name: 'Collar Attach', smv: 0.50 },
-                    { name: 'Collar Top STC', smv: 0.35 }
-                ]},
-                { name: 'Placket', processes: [
-                    { name: 'Placket Make', smv: 0.35 },
-                    { name: 'Placket Attach', smv: 0.40 },
-                    { name: 'Button Hole', smv: 0.25 }
-                ]},
-                { name: 'Sleeve', processes: [
-                    { name: 'Sleeve Hem', smv: 0.30 },
-                    { name: 'Sleeve Attach', smv: 0.45 }
-                ]},
-                { name: 'Body', processes: [
-                    { name: 'Shoulder Join', smv: 0.40 },
-                    { name: 'Side Seam', smv: 0.50 },
-                    { name: 'Bottom Hem', smv: 0.40 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Neck Rib Attach', smv: 0.40 },
-                    { name: 'Label Attach', smv: 0.20 },
-                    { name: 'Button Attach', smv: 0.30 }
-                ]}
-            ],
-            'T-Shirt': [
-                { name: 'Neck Rib', processes: [
-                    { name: 'Rib Cut', smv: 0.20 },
-                    { name: 'Rib Join', smv: 0.25 },
-                    { name: 'Rib Attach', smv: 0.35 },
-                    { name: 'Neck Top STC', smv: 0.30 }
-                ]},
-                { name: 'Sleeve', processes: [
-                    { name: 'Sleeve Hem', smv: 0.30 },
-                    { name: 'Sleeve Attach', smv: 0.40 }
-                ]},
-                { name: 'Body', processes: [
-                    { name: 'Shoulder Join', smv: 0.35 },
-                    { name: 'Side Seam', smv: 0.45 },
-                    { name: 'Bottom Hem', smv: 0.35 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Neck Tape', smv: 0.25 },
-                    { name: 'Label Attach', smv: 0.15 }
-                ]}
-            ],
-            'Trouser': [
-                { name: 'Waistband', processes: [
-                    { name: 'Waistband Make', smv: 0.50 },
-                    { name: 'Waistband Attach', smv: 0.55 },
-                    { name: 'Belt Loop Make', smv: 0.30 },
-                    { name: 'Belt Loop Attach', smv: 0.35 }
-                ]},
-                { name: 'Front Pocket', processes: [
-                    { name: 'Pocket Mark', smv: 0.25 },
-                    { name: 'Pocket Make', smv: 0.45 },
-                    { name: 'Pocket Attach', smv: 0.40 }
-                ]},
-                { name: 'Back Pocket', processes: [
-                    { name: 'Welt Make', smv: 0.40 },
-                    { name: 'Pocket Attach', smv: 0.45 },
-                    { name: 'Pocket Top STC', smv: 0.30 }
-                ]},
-                { name: 'Fly', processes: [
-                    { name: 'Fly Make', smv: 0.35 },
-                    { name: 'Zipper Attach', smv: 0.40 },
-                    { name: 'J-STC', smv: 0.35 }
-                ]},
-                { name: 'Leg', processes: [
-                    { name: 'Inseam Join', smv: 0.50 },
-                    { name: 'Outseam Join', smv: 0.55 },
-                    { name: 'Bottom Hem', smv: 0.40 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Crotch Join', smv: 0.50 },
-                    { name: 'Waistband Close', smv: 0.40 },
-                    { name: 'Hook & Bar Attach', smv: 0.30 }
-                ]}
-            ],
-            'Jeans': [
-                { name: 'Waistband', processes: [
-                    { name: 'Waistband Make', smv: 0.55 },
-                    { name: 'Waistband Attach', smv: 0.60 },
-                    { name: 'Belt Loop Make', smv: 0.35 },
-                    { name: 'Belt Loop Attach', smv: 0.40 }
-                ]},
-                { name: 'Front Pocket', processes: [
-                    { name: 'Pocket Bag Make', smv: 0.45 },
-                    { name: 'Pocket Attach', smv: 0.40 },
-                    { name: 'Coin Pocket', smv: 0.30 }
-                ]},
-                { name: 'Back Pocket', processes: [
-                    { name: 'Pocket Mark', smv: 0.25 },
-                    { name: 'Pocket Attach', smv: 0.50 },
-                    { name: 'Embroidery STC', smv: 0.35 }
-                ]},
-                { name: 'Fly', processes: [
-                    { name: 'Fly Make', smv: 0.40 },
-                    { name: 'Zipper Attach', smv: 0.45 },
-                    { name: 'J-STC', smv: 0.40 }
-                ]},
-                { name: 'Leg', processes: [
-                    { name: 'Inseam Join', smv: 0.55 },
-                    { name: 'Outseam Join', smv: 0.60 },
-                    { name: 'Bottom Hem', smv: 0.45 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Crotch Join', smv: 0.55 },
-                    { name: 'Rivet Attach', smv: 0.35 },
-                    { name: 'Button Attach', smv: 0.30 },
-                    { name: 'Label Attach', smv: 0.20 }
-                ]}
-            ],
-            'Jacket': [
-                { name: 'Collar', processes: [
-                    { name: 'Collar Make', smv: 0.55 },
-                    { name: 'Collar Attach', smv: 0.60 },
-                    { name: 'Collar Top STC', smv: 0.40 }
-                ]},
-                { name: 'Front', processes: [
-                    { name: 'Zipper Attach', smv: 0.60 },
-                    { name: 'Front Pocket Make', smv: 0.45 },
-                    { name: 'Front Pocket Attach', smv: 0.50 }
-                ]},
-                { name: 'Sleeve', processes: [
-                    { name: 'Sleeve Make', smv: 0.50 },
-                    { name: 'Cuff Attach', smv: 0.45 },
-                    { name: 'Sleeve Attach', smv: 0.55 }
-                ]},
-                { name: 'Lining', processes: [
-                    { name: 'Lining Cut', smv: 0.40 },
-                    { name: 'Lining Join', smv: 0.55 },
-                    { name: 'Lining Attach', smv: 0.65 }
-                ]},
-                { name: 'Back', processes: [
-                    { name: 'Back Join', smv: 0.45 },
-                    { name: 'Back Top STC', smv: 0.35 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Shoulder Join', smv: 0.50 },
-                    { name: 'Side Seam', smv: 0.60 },
-                    { name: 'Bottom Hem', smv: 0.45 },
-                    { name: 'Label Attach', smv: 0.20 }
-                ]}
-            ],
-            'Hoodie': [
-                { name: 'Hood', processes: [
-                    { name: 'Hood Panel Join', smv: 0.50 },
-                    { name: 'Hood Lining', smv: 0.45 },
-                    { name: 'Hood Attach', smv: 0.55 },
-                    { name: 'Drawstring Insert', smv: 0.30 }
-                ]},
-                { name: 'Pocket', processes: [
-                    { name: 'Kangaroo Pocket Make', smv: 0.40 },
-                    { name: 'Pocket Attach', smv: 0.50 },
-                    { name: 'Pocket Top STC', smv: 0.30 }
-                ]},
-                { name: 'Cuff', processes: [
-                    { name: 'Rib Cuff Make', smv: 0.30 },
-                    { name: 'Cuff Attach', smv: 0.40 }
-                ]},
-                { name: 'Body', processes: [
-                    { name: 'Shoulder Join', smv: 0.45 },
-                    { name: 'Side Seam', smv: 0.55 },
-                    { name: 'Bottom Rib Attach', smv: 0.45 }
-                ]},
-                { name: 'Sleeve', processes: [
-                    { name: 'Sleeve Attach', smv: 0.50 },
-                    { name: 'Sleeve Top STC', smv: 0.35 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Neck Label', smv: 0.20 },
-                    { name: 'Drawstring Tip', smv: 0.25 },
-                    { name: 'Eyelet Attach', smv: 0.25 }
-                ]}
-            ],
-            'Shorts': [
-                { name: 'Waistband', processes: [
-                    { name: 'Elastic Band Make', smv: 0.40 },
-                    { name: 'Waistband Attach', smv: 0.45 },
-                    { name: 'Drawstring Insert', smv: 0.30 }
-                ]},
-                { name: 'Pocket', processes: [
-                    { name: 'Side Pocket Make', smv: 0.35 },
-                    { name: 'Pocket Attach', smv: 0.40 },
-                    { name: 'Back Pocket', smv: 0.35 }
-                ]},
-                { name: 'Fly', processes: [
-                    { name: 'Fly Make', smv: 0.30 },
-                    { name: 'Fly STC', smv: 0.25 }
-                ]},
-                { name: 'Leg', processes: [
-                    { name: 'Inseam Join', smv: 0.40 },
-                    { name: 'Outseam Join', smv: 0.45 },
-                    { name: 'Leg Hem', smv: 0.35 }
-                ]},
-                { name: 'Assembly', processes: [
-                    { name: 'Crotch Join', smv: 0.40 },
-                    { name: 'Waistband Close', smv: 0.35 },
-                    { name: 'Label Attach', smv: 0.15 }
-                ]}
-            ]
-        };
+    <div id="editorModal" class="hidden fixed inset-0 z-50 bg-black/40 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-4">
+            <div class="glass rounded-2xl shadow-2xl w-full max-w-2xl">
+                <div class="card-head text-white px-5 py-3 flex items-center justify-between rounded-t-2xl">
+                    <h3 id="editorTitle" class="font-bold text-[17px]">Edit Product</h3>
+                    <button id="editorClose" class="text-white/80 hover:text-white" aria-label="Close">
+                        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-5">
+                    <label class="text-sm font-semibold text-slate-700" for="editorName">Product Name</label>
+                    <input id="editorName" type="text" placeholder="e.g. Denim Shirt"
+                        class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                    <div class="mt-4 flex items-center justify-between">
+                        <h4 class="font-bold text-slate-700">Parts & Processes</h4>
+                        <button id="addPartBtn" class="text-sm font-semibold text-brand-dark hover:underline">+ Add Part</button>
+                    </div>
+                    <div id="editorParts" class="mt-3 flex flex-col gap-3 max-h-[45vh] overflow-y-auto pr-1"></div>
+                </div>
+                <div class="px-5 py-4 border-t border-white/70 flex items-center justify-between gap-3">
+                    <button id="editorDelete" class="text-sm font-semibold text-red-600 hover:text-red-700">Delete Product</button>
+                    <div class="flex gap-2">
+                        <button id="editorCancel" class="px-4 py-2 text-sm font-semibold bg-white/70 border border-slate-300/60 rounded-xl hover:bg-white">Cancel</button>
+                        <button id="editorSave" class="px-4 py-2 text-sm font-semibold btn-primary text-white rounded-xl">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
-        const state = {};
-        for (const [product, parts] of Object.entries(PRODUCTS)) {
-            state[product] = {
-                activePart: 0,
-                parts: parts.map(p => ({
-                    name: p.name,
-                    processes: p.processes.map(pr => ({ ...pr, selected: false }))
-                }))
-            };
-            state[product].parts[0].processes.forEach(pr => pr.selected = true);
-        }
-
-        let currentProduct = 'Shirt';
-
-        const productSelect = document.getElementById('productSelect');
-        const partsHeader = document.getElementById('partsHeader');
-        const partsList = document.getElementById('partsList');
-        const processHeader = document.getElementById('processHeader');
-        const processTable = document.getElementById('processTable');
-        const partSmvLabel = document.getElementById('partSmvLabel');
-        const partSmvValue = document.getElementById('partSmvValue');
-        const summaryTable = document.getElementById('summaryTable');
-        const totalSmv = document.getElementById('totalSmv');
-        const resetBtn = document.getElementById('resetBtn');
-
-        const fmt = n => n.toFixed(2);
-        const partSmv = part => part.processes.filter(p => p.selected).reduce((s, p) => s + p.smv, 0);
-        const isPartSelected = part => part.processes.some(p => p.selected);
-
-        function renderParts() {
-            const s = state[currentProduct];
-            partsHeader.textContent = `Parts (${currentProduct})`;
-            partsList.innerHTML = '';
-            s.parts.forEach((part, i) => {
-                const row = document.createElement('div');
-                row.className = `flex items-center gap-3 px-3 py-2.5 rounded-md cursor-pointer text-[15px] font-medium ${i === s.activePart ? 'bg-rowhi' : 'hover:bg-slate-50'}`;
-
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.checked = isPartSelected(part);
-                cb.className = 'w-4 h-4 accent-[#2e7cc3] cursor-pointer';
-                cb.addEventListener('change', () => {
-                    const check = !isPartSelected(part);
-                    part.processes.forEach(p => p.selected = check);
-                    s.activePart = i;
-                    render();
-                });
-
-                const name = document.createElement('span');
-                name.textContent = part.name;
-
-                row.append(cb, name);
-                row.addEventListener('click', () => {
-                    s.activePart = i;
-                    [...partsList.children].forEach((el, j) => {
-                        el.classList.toggle('bg-rowhi', j === i);
-                        el.classList.toggle('hover:bg-slate-50', j !== i);
-                    });
-                    renderProcesses();
-                });
-                partsList.appendChild(row);
-            });
-        }
-
-        function renderProcesses() {
-            const s = state[currentProduct];
-            const active = s.parts[s.activePart];
-
-            processHeader.textContent = `Processes (${active.name})`;
-            partSmvLabel.textContent = `Part SMV (${active.name}):`;
-            partSmvValue.textContent = fmt(partSmv(active));
-
-            processTable.innerHTML = '';
-            active.processes.forEach(proc => {
-                const tr = document.createElement('tr');
-                tr.className = 'border-t border-slate-200';
-
-                const tdName = document.createElement('td');
-                tdName.className = 'px-4 py-2.5';
-                const wrap = document.createElement('div');
-                wrap.className = 'flex items-center gap-3';
-                const cb = document.createElement('input');
-                cb.type = 'checkbox';
-                cb.checked = proc.selected;
-                cb.className = 'w-4 h-4 accent-[#2e7cc3] cursor-pointer';
-                cb.addEventListener('change', () => { proc.selected = cb.checked; render(); });
-                const label = document.createElement('span');
-                label.textContent = proc.name;
-                label.className = 'font-medium';
-                wrap.append(cb, label);
-                tdName.appendChild(wrap);
-
-                const tdSmv = document.createElement('td');
-                tdSmv.className = 'px-4 py-2.5 text-right';
-                tdSmv.textContent = fmt(proc.smv);
-
-                tr.append(tdName, tdSmv);
-                processTable.appendChild(tr);
-            });
-        }
-
-        function renderSummary() {
-            const s = state[currentProduct];
-            summaryTable.innerHTML = '';
-            let total = 0;
-            s.parts.forEach(part => {
-                if (!isPartSelected(part)) return;
-                const smv = partSmv(part);
-                total += smv;
-                const tr = document.createElement('tr');
-                tr.className = 'border-t border-slate-200';
-                const tdName = document.createElement('td');
-                tdName.className = 'px-4 py-2.5 font-medium';
-                tdName.textContent = part.name;
-                const tdSmv = document.createElement('td');
-                tdSmv.className = 'px-4 py-2.5 text-right';
-                tdSmv.textContent = fmt(smv);
-                tr.append(tdName, tdSmv);
-                summaryTable.appendChild(tr);
-            });
-            totalSmv.textContent = fmt(total);
-        }
-
-        function render() {
-            renderParts();
-            renderProcesses();
-            renderSummary();
-        }
-
-        Object.keys(PRODUCTS).forEach(name => {
-            const opt = document.createElement('option');
-            opt.value = name;
-            opt.textContent = name;
-            productSelect.appendChild(opt);
-        });
-        productSelect.value = currentProduct;
-
-        productSelect.addEventListener('change', () => {
-            currentProduct = productSelect.value;
-            render();
-        });
-
-        resetBtn.addEventListener('click', () => {
-            const s = state[currentProduct];
-            s.parts.forEach((part, i) => part.processes.forEach(p => p.selected = i === 0));
-            s.activePart = 0;
-            render();
-        });
-
-        render();
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>

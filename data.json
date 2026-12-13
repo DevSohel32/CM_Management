@@ -1,0 +1,1420 @@
+{
+    "Shirt": [
+        {
+            "name": "Collar",
+            "totalSmv": 5.25,
+            "processes": [
+                {
+                    "name": "Collar Mark",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Collar Make",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Collar Excess Cut & Turn",
+                    "machine": "OL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Collar 1/16 Top STC",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Collar 1/4 Top STC",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Collar Band Iron",
+                    "machine": "IRN",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Collar Band Mach & Join",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.6
+                },
+                {
+                    "name": "Collar Band Excess Cut",
+                    "machine": "OL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Collar Band 1/16 Top STC",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Collar Mark & Match",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Collar Join",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.6
+                },
+                {
+                    "name": "Collar Close Top STC",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.7
+                }
+            ]
+        },
+        {
+            "name": "Cuff",
+            "totalSmv": 3.7,
+            "processes": [
+                {
+                    "name": "Cuff Rolling",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Cuff Runstitch",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Cuff Make",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.6
+                },
+                {
+                    "name": "Cuff Excess Cut & Turn",
+                    "machine": "OL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Cuff Finish Iron",
+                    "machine": "IRN",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Cuff Mark & Match",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Cuff Join",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.7
+                },
+                {
+                    "name": "Cuff 1/4 Top STC",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Box & Button Plate",
+            "totalSmv": 1.0,
+            "processes": [
+                {
+                    "name": "Box Plate Make By Folder",
+                    "machine": "KS",
+                    "qty": 1.5,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Button Plate Rolling",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.5
+                }
+            ]
+        },
+        {
+            "name": "Front Pocket (Check Matching)",
+            "totalSmv": 3.05,
+            "processes": [
+                {
+                    "name": "Front PKT Join Psn Mark",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front PKT Rolling Iron",
+                    "machine": "IRN",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front PKT Mouth Rolling",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front PKT Iron &Cut",
+                    "machine": "IRN",
+                    "qty": 2,
+                    "smv": 0.65
+                },
+                {
+                    "name": "Front PKT Attach",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.7
+                },
+                {
+                    "name": "Front PKT 1/4 Top Tsc",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.5
+                }
+            ]
+        },
+        {
+            "name": "Flap (Check Matching)",
+            "totalSmv": 1.55,
+            "processes": [
+                {
+                    "name": "Flap Mark",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Flap Make",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Flap Turn",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Flap T/S",
+                    "machine": "DNL",
+                    "qty": 1,
+                    "smv": 0.5
+                }
+            ]
+        },
+        {
+            "name": "Back Part (Check Matching)",
+            "totalSmv": 1.7,
+            "processes": [
+                {
+                    "name": "Back Ticken Make",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Back Part Fitting",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Bk Yoke Label Make & Join",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Back Yoke Join By Folder",
+                    "machine": "CS",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Care Label Join",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.25
+                }
+            ]
+        },
+        {
+            "name": "Sleeve Placket",
+            "totalSmv": 2.55,
+            "processes": [
+                {
+                    "name": "Sleeve Gumble Corner Cut",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Sleeve Gumble Join By Folder",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Sleeve Gumble Cut & Tack",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Placket Iron",
+                    "machine": "IRN",
+                    "qty": 1.5,
+                    "smv": 0.75
+                },
+                {
+                    "name": "Sleeve Placket Join",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.7
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 6.25,
+            "processes": [
+                {
+                    "name": "Front Part Fitting Payer Tack",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front & Back Match",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Shoulder Join By Folder",
+                    "machine": "CS",
+                    "qty": 2,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Sleeve Mach &  Join",
+                    "machine": "5OL",
+                    "qty": 2,
+                    "smv": 0.6
+                },
+                {
+                    "name": "Armhole Top STC",
+                    "machine": "FOA",
+                    "qty": 2,
+                    "smv": 0.55
+                },
+                {
+                    "name": "Side Fitting",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Side Seam Join By Folder",
+                    "machine": "FOA",
+                    "qty": 2,
+                    "smv": 0.7
+                },
+                {
+                    "name": "Side T/C",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Hem Cut",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Bottom Hem",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.65
+                },
+                {
+                    "name": "Box Plate & Cuff Hole- 9",
+                    "machine": "BH",
+                    "qty": 2,
+                    "smv": 0.6
+                },
+                {
+                    "name": "Collar & Gumble Hole- 4",
+                    "machine": "BH",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Pocket Bartack- 8",
+                    "machine": "BTK",
+                    "qty": 1,
+                    "smv": 0.2
+                },
+                {
+                    "name": "Final T-Cut",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.4
+                }
+            ]
+        }
+    ],
+    "Pant": [
+        {
+            "name": "Front Part",
+            "totalSmv": 2.3,
+            "processes": [
+                {
+                    "name": "Frt Rise, S/Fly OL",
+                    "machine": "3OL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Single Fly 1/16 Top STC & D-Fly Make",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Zipper Join",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "J-STC Make",
+                    "machine": "DNL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Double Fly Join & Two Part Close",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front High  Top",
+                    "machine": "DNL",
+                    "qty": 1,
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Coin Pocket",
+            "totalSmv": 0.75,
+            "processes": [
+                {
+                    "name": "Coin Pocket Rolling & Coin PKT Mark",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Coin Pocket Attach & T/S",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Front Pocket",
+            "totalSmv": 3.65,
+            "processes": [
+                {
+                    "name": "Same/Faching ,D/Fly PKT OL",
+                    "machine": "3OL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Same  & Facing Join To Pocketing",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Front Pocket Join With Body",
+                    "machine": "SNL",
+                    "qty": 1.5,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front Pocket Openning Top STC",
+                    "machine": "DNL",
+                    "qty": 1.5,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Front Pocket Fixed Tack",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front Pocket Bag Close",
+                    "machine": "3OL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Front Pocket Bag Turn & 1/4 Top STC",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Front Part OL",
+                    "machine": "4OL",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Care Label Join",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Back Part",
+            "totalSmv": 0.6,
+            "processes": [
+                {
+                    "name": "Back Yoke Join",
+                    "machine": "CS",
+                    "qty": 1.5,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Back Rise Join",
+                    "machine": "FOA",
+                    "qty": 1.5,
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Back Pocket",
+            "totalSmv": 2.34,
+            "processes": [
+                {
+                    "name": "Back Pocket Rulling",
+                    "machine": "DNL",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Back Pocket & Coin  Iron",
+                    "machine": "IRN",
+                    "qty": 2,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Back Pocket Join Psn Mark",
+                    "machine": "H",
+                    "qty": 2,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Back Pocket Attach",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.59
+                },
+                {
+                    "name": "Back Pocket Diamond Mark",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.25
+                },
+                {
+                    "name": "Back Pocket 1/4 Top Stitch",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.45
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 3.4,
+            "processes": [
+                {
+                    "name": "Front & Back Part Match",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Side Seam Join",
+                    "machine": "2OL",
+                    "qty": 2,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Label Join",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Side T/S",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Inseam Join By Folder",
+                    "machine": "FOA",
+                    "qty": 2,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Front PKT Btk & Body Turning",
+                    "machine": "BTK",
+                    "qty": 1,
+                    "smv": 0.25
+                },
+                {
+                    "name": "Bottom Hem",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Final Thred Cut",
+                    "machine": "H",
+                    "qty": 2,
+                    "smv": 0.5
+                }
+            ]
+        },
+        {
+            "name": "Waist Belt",
+            "totalSmv": 3.8,
+            "processes": [
+                {
+                    "name": "W/B Elastick Cut & Mark",
+                    "machine": "IRN",
+                    "qty": 1,
+                    "smv": 0.2
+                },
+                {
+                    "name": "Waist Belt Potti Tack",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Waist Belt Make",
+                    "machine": "KS",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Waist Belt Make  T/S",
+                    "machine": "CS",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "Waist Belt Mouth Mark",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "W/B Join",
+                    "machine": "SNL",
+                    "qty": 3,
+                    "smv": 0.45
+                },
+                {
+                    "name": "W/B Flase Tack",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.45
+                },
+                {
+                    "name": "W/B Join  Lower T/S",
+                    "machine": "KS",
+                    "qty": 1,
+                    "smv": 0.4
+                },
+                {
+                    "name": "W/B Mouth  Cut",
+                    "machine": "H",
+                    "qty": 1,
+                    "smv": 0.35
+                },
+                {
+                    "name": "Mouth Close",
+                    "machine": "SNL",
+                    "qty": 2,
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Waist Belt Loop",
+            "totalSmv": 2.25,
+            "processes": [
+                {
+                    "name": "W/B & Loop Tack",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.3
+                },
+                {
+                    "name": "Loop Make",
+                    "machine": "FL",
+                    "qty": 1,
+                    "smv": 0.45
+                },
+                {
+                    "name": "Loop Tack Upper",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Loop Tack Upper",
+                    "machine": "SNL",
+                    "qty": 1,
+                    "smv": 0.5
+                },
+                {
+                    "name": "Body Bartack",
+                    "machine": "BTK",
+                    "qty": 2,
+                    "smv": 0.5
+                }
+            ]
+        }
+    ],
+    "Polo Shirt": [
+        {
+            "name": "Collar",
+            "totalSmv": 1.3,
+            "processes": [
+                {
+                    "name": "Collar Make",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Collar Attach",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Collar Top STC",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Placket",
+            "totalSmv": 1.0,
+            "processes": [
+                {
+                    "name": "Placket Make",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Placket Attach",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Button Hole",
+                    "smv": 0.25
+                }
+            ]
+        },
+        {
+            "name": "Sleeve",
+            "totalSmv": 0.75,
+            "processes": [
+                {
+                    "name": "Sleeve Hem",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Sleeve Attach",
+                    "smv": 0.45
+                }
+            ]
+        },
+        {
+            "name": "Body",
+            "totalSmv": 1.3,
+            "processes": [
+                {
+                    "name": "Shoulder Join",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Side Seam",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Bottom Hem",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 0.9,
+            "processes": [
+                {
+                    "name": "Neck Rib Attach",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Label Attach",
+                    "smv": 0.2
+                },
+                {
+                    "name": "Button Attach",
+                    "smv": 0.3
+                }
+            ]
+        }
+    ],
+    "T-Shirt": [
+        {
+            "name": "Neck Rib",
+            "totalSmv": 1.1,
+            "processes": [
+                {
+                    "name": "Rib Cut",
+                    "smv": 0.2
+                },
+                {
+                    "name": "Rib Join",
+                    "smv": 0.25
+                },
+                {
+                    "name": "Rib Attach",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Neck Top STC",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Sleeve",
+            "totalSmv": 0.7,
+            "processes": [
+                {
+                    "name": "Sleeve Hem",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Sleeve Attach",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Body",
+            "totalSmv": 1.15,
+            "processes": [
+                {
+                    "name": "Shoulder Join",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Side Seam",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Bottom Hem",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 0.4,
+            "processes": [
+                {
+                    "name": "Neck Tape",
+                    "smv": 0.25
+                },
+                {
+                    "name": "Label Attach",
+                    "smv": 0.15
+                }
+            ]
+        }
+    ],
+    "Trouser": [
+        {
+            "name": "Waistband",
+            "totalSmv": 1.7,
+            "processes": [
+                {
+                    "name": "Waistband Make",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Waistband Attach",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Belt Loop Make",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Belt Loop Attach",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Front Pocket",
+            "totalSmv": 1.1,
+            "processes": [
+                {
+                    "name": "Pocket Mark",
+                    "smv": 0.25
+                },
+                {
+                    "name": "Pocket Make",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Back Pocket",
+            "totalSmv": 1.15,
+            "processes": [
+                {
+                    "name": "Welt Make",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Pocket Top STC",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Fly",
+            "totalSmv": 1.1,
+            "processes": [
+                {
+                    "name": "Fly Make",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Zipper Attach",
+                    "smv": 0.4
+                },
+                {
+                    "name": "J-STC",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Leg",
+            "totalSmv": 1.45,
+            "processes": [
+                {
+                    "name": "Inseam Join",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Outseam Join",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Bottom Hem",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 1.2,
+            "processes": [
+                {
+                    "name": "Crotch Join",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Waistband Close",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Hook & Bar Attach",
+                    "smv": 0.3
+                }
+            ]
+        }
+    ],
+    "Jeans": [
+        {
+            "name": "Waistband",
+            "totalSmv": 1.9,
+            "processes": [
+                {
+                    "name": "Waistband Make",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Waistband Attach",
+                    "smv": 0.6
+                },
+                {
+                    "name": "Belt Loop Make",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Belt Loop Attach",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Front Pocket",
+            "totalSmv": 1.15,
+            "processes": [
+                {
+                    "name": "Pocket Bag Make",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Coin Pocket",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Back Pocket",
+            "totalSmv": 1.1,
+            "processes": [
+                {
+                    "name": "Pocket Mark",
+                    "smv": 0.25
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Embroidery STC",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Fly",
+            "totalSmv": 1.25,
+            "processes": [
+                {
+                    "name": "Fly Make",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Zipper Attach",
+                    "smv": 0.45
+                },
+                {
+                    "name": "J-STC",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Leg",
+            "totalSmv": 1.6,
+            "processes": [
+                {
+                    "name": "Inseam Join",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Outseam Join",
+                    "smv": 0.6
+                },
+                {
+                    "name": "Bottom Hem",
+                    "smv": 0.45
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 1.4,
+            "processes": [
+                {
+                    "name": "Crotch Join",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Rivet Attach",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Button Attach",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Label Attach",
+                    "smv": 0.2
+                }
+            ]
+        }
+    ],
+    "Jacket": [
+        {
+            "name": "Collar",
+            "totalSmv": 1.55,
+            "processes": [
+                {
+                    "name": "Collar Make",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Collar Attach",
+                    "smv": 0.6
+                },
+                {
+                    "name": "Collar Top STC",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Front",
+            "totalSmv": 1.55,
+            "processes": [
+                {
+                    "name": "Zipper Attach",
+                    "smv": 0.6
+                },
+                {
+                    "name": "Front Pocket Make",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Front Pocket Attach",
+                    "smv": 0.5
+                }
+            ]
+        },
+        {
+            "name": "Sleeve",
+            "totalSmv": 1.5,
+            "processes": [
+                {
+                    "name": "Sleeve Make",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Cuff Attach",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Sleeve Attach",
+                    "smv": 0.55
+                }
+            ]
+        },
+        {
+            "name": "Lining",
+            "totalSmv": 1.6,
+            "processes": [
+                {
+                    "name": "Lining Cut",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Lining Join",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Lining Attach",
+                    "smv": 0.65
+                }
+            ]
+        },
+        {
+            "name": "Back",
+            "totalSmv": 0.8,
+            "processes": [
+                {
+                    "name": "Back Join",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Back Top STC",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 1.75,
+            "processes": [
+                {
+                    "name": "Shoulder Join",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Side Seam",
+                    "smv": 0.6
+                },
+                {
+                    "name": "Bottom Hem",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Label Attach",
+                    "smv": 0.2
+                }
+            ]
+        }
+    ],
+    "Hoodie": [
+        {
+            "name": "Hood",
+            "totalSmv": 1.8,
+            "processes": [
+                {
+                    "name": "Hood Panel Join",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Hood Lining",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Hood Attach",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Drawstring Insert",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Pocket",
+            "totalSmv": 1.2,
+            "processes": [
+                {
+                    "name": "Kangaroo Pocket Make",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Pocket Top STC",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Cuff",
+            "totalSmv": 0.7,
+            "processes": [
+                {
+                    "name": "Rib Cuff Make",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Cuff Attach",
+                    "smv": 0.4
+                }
+            ]
+        },
+        {
+            "name": "Body",
+            "totalSmv": 1.45,
+            "processes": [
+                {
+                    "name": "Shoulder Join",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Side Seam",
+                    "smv": 0.55
+                },
+                {
+                    "name": "Bottom Rib Attach",
+                    "smv": 0.45
+                }
+            ]
+        },
+        {
+            "name": "Sleeve",
+            "totalSmv": 0.85,
+            "processes": [
+                {
+                    "name": "Sleeve Attach",
+                    "smv": 0.5
+                },
+                {
+                    "name": "Sleeve Top STC",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 0.7,
+            "processes": [
+                {
+                    "name": "Neck Label",
+                    "smv": 0.2
+                },
+                {
+                    "name": "Drawstring Tip",
+                    "smv": 0.25
+                },
+                {
+                    "name": "Eyelet Attach",
+                    "smv": 0.25
+                }
+            ]
+        }
+    ],
+    "Shorts": [
+        {
+            "name": "Waistband",
+            "totalSmv": 1.15,
+            "processes": [
+                {
+                    "name": "Elastic Band Make",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Waistband Attach",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Drawstring Insert",
+                    "smv": 0.3
+                }
+            ]
+        },
+        {
+            "name": "Pocket",
+            "totalSmv": 1.1,
+            "processes": [
+                {
+                    "name": "Side Pocket Make",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Pocket Attach",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Back Pocket",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Fly",
+            "totalSmv": 0.55,
+            "processes": [
+                {
+                    "name": "Fly Make",
+                    "smv": 0.3
+                },
+                {
+                    "name": "Fly STC",
+                    "smv": 0.25
+                }
+            ]
+        },
+        {
+            "name": "Leg",
+            "totalSmv": 1.2,
+            "processes": [
+                {
+                    "name": "Inseam Join",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Outseam Join",
+                    "smv": 0.45
+                },
+                {
+                    "name": "Leg Hem",
+                    "smv": 0.35
+                }
+            ]
+        },
+        {
+            "name": "Assembly",
+            "totalSmv": 0.9,
+            "processes": [
+                {
+                    "name": "Crotch Join",
+                    "smv": 0.4
+                },
+                {
+                    "name": "Waistband Close",
+                    "smv": 0.35
+                },
+                {
+                    "name": "Label Attach",
+                    "smv": 0.15
+                }
+            ]
+        }
+    ]
+}
