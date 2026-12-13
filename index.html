@@ -331,12 +331,17 @@
         <div class="flex flex-wrap items-center gap-4 shrink-0">
             <div class="flex items-center gap-4">
                 <label for="productSelect" class="text-lg font-bold">Product</label>
-                <div class="relative">
-                    <select id="productSelect"
-                        class="appearance-none w-64 bg-white/70 backdrop-blur border border-white/70 shadow-sm rounded-xl pl-4 pr-10 py-2 text-base font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer"></select>
-                    <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
-                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
-                    </svg>
+                <div class="relative" id="productSelectWrap">
+                    <select id="productSelect" class="hidden"></select>
+                    <button id="productSelectBtn" type="button"
+                        class="w-64 bg-white/70 backdrop-blur border border-white/70 shadow-sm rounded-xl pl-4 pr-3 py-2 text-base font-medium text-slate-800 flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer hover:bg-white/90 transition">
+                        <span id="productSelectLabel" class="truncate">Select product</span>
+                        <svg id="productSelectChevron" class="w-4 h-4 shrink-0 text-slate-500 transition-transform" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                    <div id="productSelectMenu"
+                        class="hidden absolute left-0 top-full mt-2 w-64 z-30 glass rounded-xl shadow-xl shadow-slate-400/30 p-1.5 max-h-72 overflow-y-auto menu-pop"></div>
                 </div>
             </div>
             <button id="resetBtn"

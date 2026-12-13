@@ -1,4 +1,9 @@
 const productSelect = document.getElementById('productSelect');
+const productSelectWrap = document.getElementById('productSelectWrap');
+const productSelectBtn = document.getElementById('productSelectBtn');
+const productSelectLabel = document.getElementById('productSelectLabel');
+const productSelectMenu = document.getElementById('productSelectMenu');
+const productSelectChevron = document.getElementById('productSelectChevron');
 const partsHeader = document.getElementById('partsHeader');
 const partsList = document.getElementById('partsList');
 const processHeader = document.getElementById('processHeader');
@@ -101,6 +106,47 @@ navLinks.forEach(a => a.addEventListener('click', e => {
     e.preventDefault();
     if (a.dataset.view) showView(a.dataset.view);
 }));
+
+const closeProductMenu = () => {
+    productSelectMenu.classList.add('hidden');
+    productSelectChevron.classList.remove('rotate-180');
+};
+
+function syncProductDropdown() {
+    productSelectLabel.textContent = productSelect.value || 'Select product';
+    productSelectMenu.innerHTML = '';
+    [...productSelect.options].forEach(opt => {
+        const active = opt.value === productSelect.value;
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'w-full text-left px-3 py-2 rounded-lg text-[15px] font-medium flex items-center justify-between gap-2 transition ' +
+            (active ? 'bg-gradient-to-r from-[#1e40af] to-[#3b82f6] text-white shadow-md shadow-blue-500/30' : 'text-slate-700 hover:bg-white/80');
+        item.innerHTML = `<span class="truncate">${esc(opt.textContent)}</span>` +
+            (active ? '<svg class="w-4 h-4 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.7 5.3a1 1 0 0 1 0 1.4l-7 7a1 1 0 0 1-1.4 0l-3-3a1 1 0 1 1 1.4-1.4l2.3 2.3 6.3-6.3a1 1 0 0 1 1.4 0Z" clip-rule="evenodd"/></svg>' : '');
+        item.addEventListener('click', () => {
+            productSelect.value = opt.value;
+            productSelect.dispatchEvent(new Event('change'));
+            closeProductMenu();
+        });
+        productSelectMenu.appendChild(item);
+    });
+}
+
+productSelectBtn.addEventListener('click', () => {
+    if (productSelectMenu.classList.contains('hidden')) {
+        syncProductDropdown();
+        productSelectMenu.classList.remove('hidden');
+        productSelectChevron.classList.add('rotate-180');
+    } else {
+        closeProductMenu();
+    }
+});
+document.addEventListener('click', e => {
+    if (!productSelectWrap.contains(e.target)) closeProductMenu();
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeProductMenu();
+});
 
 const fmt = n => n.toFixed(2);
 const partSmv = part => part.processes.filter(p => p.selected).reduce((s, p) => s + p.smv, 0);
@@ -530,6 +576,7 @@ function buildProducts() {
         card.querySelector('.calc-btn').addEventListener('click', () => {
             currentProduct = n;
             productSelect.value = n;
+            syncProductDropdown();
             render();
             showView('calculator');
         });
@@ -660,6 +707,7 @@ function refreshProductSelect() {
     });
     if (!PRODUCTS[currentProduct]) currentProduct = Object.keys(PRODUCTS)[0] || null;
     productSelect.value = currentProduct;
+    syncProductDropdown();
 }
 
 function buildStateEntry(name) {
@@ -784,6 +832,7 @@ function init(products) {
 
     productSelect.addEventListener('change', () => {
         currentProduct = productSelect.value;
+        syncProductDropdown();
         render();
     });
 
