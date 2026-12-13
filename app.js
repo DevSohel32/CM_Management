@@ -67,7 +67,7 @@ navLinks.forEach(a => a.addEventListener('click', e => {
 
 const fmt = n => n.toFixed(2);
 const partSmv = part => part.processes.filter(p => p.selected).reduce((s, p) => s + p.smv, 0);
-const isPartSelected = part => part.processes.some(p => p.selected);
+const isPartSelected = part => part.selected;
 const partTotal = part => part.processes.reduce((s, pr) => s + pr.smv, 0);
 const productTotal = parts => parts.reduce((s, p) => s + partTotal(p), 0);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -96,8 +96,7 @@ function renderParts() {
         cb.checked = isPartSelected(part);
         cb.className = 'w-4 h-4 accent-[#3b82f6] cursor-pointer';
         cb.addEventListener('change', () => {
-            const check = !isPartSelected(part);
-            part.processes.forEach(p => p.selected = check);
+            part.selected = cb.checked;
             s.activePart = i;
             render();
         });
@@ -147,7 +146,11 @@ function renderProcesses() {
         cb.type = 'checkbox';
         cb.checked = proc.selected;
         cb.className = 'w-4 h-4 accent-[#3b82f6] cursor-pointer';
-        cb.addEventListener('change', () => { proc.selected = cb.checked; render(); });
+        cb.addEventListener('change', () => {
+            proc.selected = cb.checked;
+            if (proc.selected) active.selected = true;
+            render();
+        });
         const label = document.createElement('span');
         label.textContent = proc.name;
         label.className = 'font-medium';
@@ -358,6 +361,7 @@ function buildStateEntry(name) {
         activePart: 0,
         parts: parts.map(p => ({
             name: p.name,
+            selected: false,
             processes: p.processes.map(pr => ({ ...pr, selected: false }))
         }))
     };
@@ -478,7 +482,10 @@ function init(products) {
     resetBtn.addEventListener('click', () => {
         const s = state[currentProduct];
         if (!s) return;
-        s.parts.forEach(part => part.processes.forEach(p => p.selected = false));
+        s.parts.forEach(part => {
+            part.selected = false;
+            part.processes.forEach(p => p.selected = false);
+        });
         s.activePart = 0;
         render();
     });
