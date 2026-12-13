@@ -3,9 +3,506 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CM Management</title>
+    <title>Garment SMV Calculator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#2e7cc3',
+                        'brand-dark': '#1e5aa8',
+                        page: '#edf3f8',
+                        band: '#d8e9f7',
+                        rowhi: '#d9eaf8',
+                        tblhead: '#e4eef7',
+                        greenband: '#e0f2e5',
+                        total: '#1f9e4b'
+                    }
+                }
+            }
+        };
+    </script>
 </head>
-<body>
-    <h1>CM Management</h1>
+<body class="bg-page text-slate-800 antialiased">
+    <header class="bg-brand-dark text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M9 3 4 6l2 4 2-1v12h8V9l2 1 2-4-5-3a3 3 0 0 1-6 0Z" />
+            </svg>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Garment SMV Calculator</h1>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+        <div class="flex flex-wrap items-center gap-4">
+            <div class="flex items-center gap-4">
+                <label for="productSelect" class="text-lg font-bold">Product</label>
+                <div class="relative">
+                    <select id="productSelect"
+                        class="appearance-none w-64 bg-white border border-slate-300 rounded-md pl-4 pr-10 py-2 text-base font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer"></select>
+                    <svg class="w-4 h-4 absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.17l3.71-3.94a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z" clip-rule="evenodd" />
+                    </svg>
+                </div>
+            </div>
+            <button id="resetBtn"
+                class="ml-auto bg-white border border-brand text-brand-dark font-semibold text-sm px-4 py-2 rounded-md hover:bg-blue-50">Reset</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.9fr_1.4fr] gap-5 mt-6">
+            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+                <h2 id="partsHeader" class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]"></h2>
+                <div id="partsList" class="p-3 flex flex-col gap-1"></div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+                <h2 id="processHeader" class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]"></h2>
+                <div class="flex-1 overflow-x-auto">
+                    <table class="w-full text-[15px]">
+                        <thead>
+                            <tr class="bg-tblhead text-slate-700">
+                                <th class="text-left font-semibold px-4 py-2.5 pl-14">Process Name</th>
+                                <th class="text-right font-semibold px-4 py-2.5">SMV</th>
+                            </tr>
+                        </thead>
+                        <tbody id="processTable"></tbody>
+                    </table>
+                </div>
+                <div class="bg-band px-4 py-3 flex items-baseline justify-end gap-2">
+                    <span id="partSmvLabel" class="font-medium text-slate-800"></span>
+                    <span id="partSmvValue" class="text-brand-dark font-bold text-xl"></span>
+                </div>
+            </section>
+
+            <section class="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+                <h2 class="bg-brand text-white font-bold px-4 py-2.5 text-[17px]">SMV Summary</h2>
+                <div class="flex-1 overflow-x-auto">
+                    <table class="w-full text-[15px]">
+                        <thead>
+                            <tr class="bg-tblhead text-slate-700">
+                                <th class="text-left font-semibold px-4 py-2.5">Part</th>
+                                <th class="text-right font-semibold px-4 py-2.5">SMV</th>
+                            </tr>
+                        </thead>
+                        <tbody id="summaryTable"></tbody>
+                    </table>
+                </div>
+                <div class="bg-greenband px-4 py-3 flex items-center justify-between gap-2">
+                    <span class="font-bold text-lg">Total SMV:</span>
+                    <span id="totalSmv" class="bg-total text-white font-bold text-lg px-4 py-1 rounded-md">0.00</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const PRODUCTS = {
+            'Shirt': [
+                { name: 'Collar', processes: [
+                    { name: 'Collar Mark', smv: 0.40 },
+                    { name: 'Collar Make', smv: 0.50 },
+                    { name: 'Collar Excess Cut & Turn', smv: 0.35 },
+                    { name: 'Collar 1/16 Top STC', smv: 0.40 },
+                    { name: 'Collar 1/4 Top STC', smv: 0.35 }
+                ]},
+                { name: 'Cuff', processes: [
+                    { name: 'Cuff Mark', smv: 0.30 },
+                    { name: 'Cuff Make', smv: 0.45 },
+                    { name: 'Cuff Top STC', smv: 0.35 },
+                    { name: 'Button Hole', smv: 0.25 }
+                ]},
+                { name: 'Box & Button Plate', processes: [
+                    { name: 'Plate Mark', smv: 0.25 },
+                    { name: 'Plate Make', smv: 0.40 },
+                    { name: 'Plate Attach', smv: 0.35 },
+                    { name: 'Button Hole', smv: 0.30 }
+                ]},
+                { name: 'Front Pocket', processes: [
+                    { name: 'Pocket Mark', smv: 0.20 },
+                    { name: 'Pocket Make', smv: 0.35 },
+                    { name: 'Pocket Attach', smv: 0.40 }
+                ]},
+                { name: 'Flap', processes: [
+                    { name: 'Flap Mark', smv: 0.20 },
+                    { name: 'Flap Make', smv: 0.30 },
+                    { name: 'Flap Attach', smv: 0.30 }
+                ]},
+                { name: 'Back Part', processes: [
+                    { name: 'Back Join', smv: 0.40 },
+                    { name: 'Back Pleat', smv: 0.35 },
+                    { name: 'Yoke Attach', smv: 0.45 }
+                ]},
+                { name: 'Sleeve Placket', processes: [
+                    { name: 'Placket Mark', smv: 0.25 },
+                    { name: 'Placket Make', smv: 0.40 },
+                    { name: 'Placket Attach', smv: 0.35 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Shoulder Join', smv: 0.45 },
+                    { name: 'Sleeve Attach', smv: 0.50 },
+                    { name: 'Side Seam', smv: 0.55 },
+                    { name: 'Bottom Hem', smv: 0.40 },
+                    { name: 'Collar Attach', smv: 0.50 },
+                    { name: 'Cuff Attach', smv: 0.45 },
+                    { name: 'Button Attach', smv: 0.35 }
+                ]}
+            ],
+            'Polo Shirt': [
+                { name: 'Collar', processes: [
+                    { name: 'Collar Make', smv: 0.45 },
+                    { name: 'Collar Attach', smv: 0.50 },
+                    { name: 'Collar Top STC', smv: 0.35 }
+                ]},
+                { name: 'Placket', processes: [
+                    { name: 'Placket Make', smv: 0.35 },
+                    { name: 'Placket Attach', smv: 0.40 },
+                    { name: 'Button Hole', smv: 0.25 }
+                ]},
+                { name: 'Sleeve', processes: [
+                    { name: 'Sleeve Hem', smv: 0.30 },
+                    { name: 'Sleeve Attach', smv: 0.45 }
+                ]},
+                { name: 'Body', processes: [
+                    { name: 'Shoulder Join', smv: 0.40 },
+                    { name: 'Side Seam', smv: 0.50 },
+                    { name: 'Bottom Hem', smv: 0.40 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Neck Rib Attach', smv: 0.40 },
+                    { name: 'Label Attach', smv: 0.20 },
+                    { name: 'Button Attach', smv: 0.30 }
+                ]}
+            ],
+            'T-Shirt': [
+                { name: 'Neck Rib', processes: [
+                    { name: 'Rib Cut', smv: 0.20 },
+                    { name: 'Rib Join', smv: 0.25 },
+                    { name: 'Rib Attach', smv: 0.35 },
+                    { name: 'Neck Top STC', smv: 0.30 }
+                ]},
+                { name: 'Sleeve', processes: [
+                    { name: 'Sleeve Hem', smv: 0.30 },
+                    { name: 'Sleeve Attach', smv: 0.40 }
+                ]},
+                { name: 'Body', processes: [
+                    { name: 'Shoulder Join', smv: 0.35 },
+                    { name: 'Side Seam', smv: 0.45 },
+                    { name: 'Bottom Hem', smv: 0.35 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Neck Tape', smv: 0.25 },
+                    { name: 'Label Attach', smv: 0.15 }
+                ]}
+            ],
+            'Trouser': [
+                { name: 'Waistband', processes: [
+                    { name: 'Waistband Make', smv: 0.50 },
+                    { name: 'Waistband Attach', smv: 0.55 },
+                    { name: 'Belt Loop Make', smv: 0.30 },
+                    { name: 'Belt Loop Attach', smv: 0.35 }
+                ]},
+                { name: 'Front Pocket', processes: [
+                    { name: 'Pocket Mark', smv: 0.25 },
+                    { name: 'Pocket Make', smv: 0.45 },
+                    { name: 'Pocket Attach', smv: 0.40 }
+                ]},
+                { name: 'Back Pocket', processes: [
+                    { name: 'Welt Make', smv: 0.40 },
+                    { name: 'Pocket Attach', smv: 0.45 },
+                    { name: 'Pocket Top STC', smv: 0.30 }
+                ]},
+                { name: 'Fly', processes: [
+                    { name: 'Fly Make', smv: 0.35 },
+                    { name: 'Zipper Attach', smv: 0.40 },
+                    { name: 'J-STC', smv: 0.35 }
+                ]},
+                { name: 'Leg', processes: [
+                    { name: 'Inseam Join', smv: 0.50 },
+                    { name: 'Outseam Join', smv: 0.55 },
+                    { name: 'Bottom Hem', smv: 0.40 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Crotch Join', smv: 0.50 },
+                    { name: 'Waistband Close', smv: 0.40 },
+                    { name: 'Hook & Bar Attach', smv: 0.30 }
+                ]}
+            ],
+            'Jeans': [
+                { name: 'Waistband', processes: [
+                    { name: 'Waistband Make', smv: 0.55 },
+                    { name: 'Waistband Attach', smv: 0.60 },
+                    { name: 'Belt Loop Make', smv: 0.35 },
+                    { name: 'Belt Loop Attach', smv: 0.40 }
+                ]},
+                { name: 'Front Pocket', processes: [
+                    { name: 'Pocket Bag Make', smv: 0.45 },
+                    { name: 'Pocket Attach', smv: 0.40 },
+                    { name: 'Coin Pocket', smv: 0.30 }
+                ]},
+                { name: 'Back Pocket', processes: [
+                    { name: 'Pocket Mark', smv: 0.25 },
+                    { name: 'Pocket Attach', smv: 0.50 },
+                    { name: 'Embroidery STC', smv: 0.35 }
+                ]},
+                { name: 'Fly', processes: [
+                    { name: 'Fly Make', smv: 0.40 },
+                    { name: 'Zipper Attach', smv: 0.45 },
+                    { name: 'J-STC', smv: 0.40 }
+                ]},
+                { name: 'Leg', processes: [
+                    { name: 'Inseam Join', smv: 0.55 },
+                    { name: 'Outseam Join', smv: 0.60 },
+                    { name: 'Bottom Hem', smv: 0.45 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Crotch Join', smv: 0.55 },
+                    { name: 'Rivet Attach', smv: 0.35 },
+                    { name: 'Button Attach', smv: 0.30 },
+                    { name: 'Label Attach', smv: 0.20 }
+                ]}
+            ],
+            'Jacket': [
+                { name: 'Collar', processes: [
+                    { name: 'Collar Make', smv: 0.55 },
+                    { name: 'Collar Attach', smv: 0.60 },
+                    { name: 'Collar Top STC', smv: 0.40 }
+                ]},
+                { name: 'Front', processes: [
+                    { name: 'Zipper Attach', smv: 0.60 },
+                    { name: 'Front Pocket Make', smv: 0.45 },
+                    { name: 'Front Pocket Attach', smv: 0.50 }
+                ]},
+                { name: 'Sleeve', processes: [
+                    { name: 'Sleeve Make', smv: 0.50 },
+                    { name: 'Cuff Attach', smv: 0.45 },
+                    { name: 'Sleeve Attach', smv: 0.55 }
+                ]},
+                { name: 'Lining', processes: [
+                    { name: 'Lining Cut', smv: 0.40 },
+                    { name: 'Lining Join', smv: 0.55 },
+                    { name: 'Lining Attach', smv: 0.65 }
+                ]},
+                { name: 'Back', processes: [
+                    { name: 'Back Join', smv: 0.45 },
+                    { name: 'Back Top STC', smv: 0.35 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Shoulder Join', smv: 0.50 },
+                    { name: 'Side Seam', smv: 0.60 },
+                    { name: 'Bottom Hem', smv: 0.45 },
+                    { name: 'Label Attach', smv: 0.20 }
+                ]}
+            ],
+            'Hoodie': [
+                { name: 'Hood', processes: [
+                    { name: 'Hood Panel Join', smv: 0.50 },
+                    { name: 'Hood Lining', smv: 0.45 },
+                    { name: 'Hood Attach', smv: 0.55 },
+                    { name: 'Drawstring Insert', smv: 0.30 }
+                ]},
+                { name: 'Pocket', processes: [
+                    { name: 'Kangaroo Pocket Make', smv: 0.40 },
+                    { name: 'Pocket Attach', smv: 0.50 },
+                    { name: 'Pocket Top STC', smv: 0.30 }
+                ]},
+                { name: 'Cuff', processes: [
+                    { name: 'Rib Cuff Make', smv: 0.30 },
+                    { name: 'Cuff Attach', smv: 0.40 }
+                ]},
+                { name: 'Body', processes: [
+                    { name: 'Shoulder Join', smv: 0.45 },
+                    { name: 'Side Seam', smv: 0.55 },
+                    { name: 'Bottom Rib Attach', smv: 0.45 }
+                ]},
+                { name: 'Sleeve', processes: [
+                    { name: 'Sleeve Attach', smv: 0.50 },
+                    { name: 'Sleeve Top STC', smv: 0.35 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Neck Label', smv: 0.20 },
+                    { name: 'Drawstring Tip', smv: 0.25 },
+                    { name: 'Eyelet Attach', smv: 0.25 }
+                ]}
+            ],
+            'Shorts': [
+                { name: 'Waistband', processes: [
+                    { name: 'Elastic Band Make', smv: 0.40 },
+                    { name: 'Waistband Attach', smv: 0.45 },
+                    { name: 'Drawstring Insert', smv: 0.30 }
+                ]},
+                { name: 'Pocket', processes: [
+                    { name: 'Side Pocket Make', smv: 0.35 },
+                    { name: 'Pocket Attach', smv: 0.40 },
+                    { name: 'Back Pocket', smv: 0.35 }
+                ]},
+                { name: 'Fly', processes: [
+                    { name: 'Fly Make', smv: 0.30 },
+                    { name: 'Fly STC', smv: 0.25 }
+                ]},
+                { name: 'Leg', processes: [
+                    { name: 'Inseam Join', smv: 0.40 },
+                    { name: 'Outseam Join', smv: 0.45 },
+                    { name: 'Leg Hem', smv: 0.35 }
+                ]},
+                { name: 'Assembly', processes: [
+                    { name: 'Crotch Join', smv: 0.40 },
+                    { name: 'Waistband Close', smv: 0.35 },
+                    { name: 'Label Attach', smv: 0.15 }
+                ]}
+            ]
+        };
+
+        const state = {};
+        for (const [product, parts] of Object.entries(PRODUCTS)) {
+            state[product] = {
+                activePart: 0,
+                parts: parts.map(p => ({
+                    name: p.name,
+                    processes: p.processes.map(pr => ({ ...pr, selected: false }))
+                }))
+            };
+            state[product].parts[0].processes.forEach(pr => pr.selected = true);
+        }
+
+        let currentProduct = 'Shirt';
+
+        const productSelect = document.getElementById('productSelect');
+        const partsHeader = document.getElementById('partsHeader');
+        const partsList = document.getElementById('partsList');
+        const processHeader = document.getElementById('processHeader');
+        const processTable = document.getElementById('processTable');
+        const partSmvLabel = document.getElementById('partSmvLabel');
+        const partSmvValue = document.getElementById('partSmvValue');
+        const summaryTable = document.getElementById('summaryTable');
+        const totalSmv = document.getElementById('totalSmv');
+        const resetBtn = document.getElementById('resetBtn');
+
+        const fmt = n => n.toFixed(2);
+        const partSmv = part => part.processes.filter(p => p.selected).reduce((s, p) => s + p.smv, 0);
+        const isPartSelected = part => part.processes.some(p => p.selected);
+
+        function renderParts() {
+            const s = state[currentProduct];
+            partsHeader.textContent = `Parts (${currentProduct})`;
+            partsList.innerHTML = '';
+            s.parts.forEach((part, i) => {
+                const row = document.createElement('div');
+                row.className = `flex items-center gap-3 px-3 py-2.5 rounded-md cursor-pointer text-[15px] font-medium ${i === s.activePart ? 'bg-rowhi' : 'hover:bg-slate-50'}`;
+
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = isPartSelected(part);
+                cb.className = 'w-4 h-4 accent-[#2e7cc3] cursor-pointer';
+                cb.addEventListener('change', () => {
+                    const check = !isPartSelected(part);
+                    part.processes.forEach(p => p.selected = check);
+                    s.activePart = i;
+                    render();
+                });
+
+                const name = document.createElement('span');
+                name.textContent = part.name;
+
+                row.append(cb, name);
+                row.addEventListener('click', () => {
+                    s.activePart = i;
+                    [...partsList.children].forEach((el, j) => {
+                        el.classList.toggle('bg-rowhi', j === i);
+                        el.classList.toggle('hover:bg-slate-50', j !== i);
+                    });
+                    renderProcesses();
+                });
+                partsList.appendChild(row);
+            });
+        }
+
+        function renderProcesses() {
+            const s = state[currentProduct];
+            const active = s.parts[s.activePart];
+
+            processHeader.textContent = `Processes (${active.name})`;
+            partSmvLabel.textContent = `Part SMV (${active.name}):`;
+            partSmvValue.textContent = fmt(partSmv(active));
+
+            processTable.innerHTML = '';
+            active.processes.forEach(proc => {
+                const tr = document.createElement('tr');
+                tr.className = 'border-t border-slate-200';
+
+                const tdName = document.createElement('td');
+                tdName.className = 'px-4 py-2.5';
+                const wrap = document.createElement('div');
+                wrap.className = 'flex items-center gap-3';
+                const cb = document.createElement('input');
+                cb.type = 'checkbox';
+                cb.checked = proc.selected;
+                cb.className = 'w-4 h-4 accent-[#2e7cc3] cursor-pointer';
+                cb.addEventListener('change', () => { proc.selected = cb.checked; render(); });
+                const label = document.createElement('span');
+                label.textContent = proc.name;
+                label.className = 'font-medium';
+                wrap.append(cb, label);
+                tdName.appendChild(wrap);
+
+                const tdSmv = document.createElement('td');
+                tdSmv.className = 'px-4 py-2.5 text-right';
+                tdSmv.textContent = fmt(proc.smv);
+
+                tr.append(tdName, tdSmv);
+                processTable.appendChild(tr);
+            });
+        }
+
+        function renderSummary() {
+            const s = state[currentProduct];
+            summaryTable.innerHTML = '';
+            let total = 0;
+            s.parts.forEach(part => {
+                if (!isPartSelected(part)) return;
+                const smv = partSmv(part);
+                total += smv;
+                const tr = document.createElement('tr');
+                tr.className = 'border-t border-slate-200';
+                const tdName = document.createElement('td');
+                tdName.className = 'px-4 py-2.5 font-medium';
+                tdName.textContent = part.name;
+                const tdSmv = document.createElement('td');
+                tdSmv.className = 'px-4 py-2.5 text-right';
+                tdSmv.textContent = fmt(smv);
+                tr.append(tdName, tdSmv);
+                summaryTable.appendChild(tr);
+            });
+            totalSmv.textContent = fmt(total);
+        }
+
+        function render() {
+            renderParts();
+            renderProcesses();
+            renderSummary();
+        }
+
+        Object.keys(PRODUCTS).forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            productSelect.appendChild(opt);
+        });
+        productSelect.value = currentProduct;
+
+        productSelect.addEventListener('change', () => {
+            currentProduct = productSelect.value;
+            render();
+        });
+
+        resetBtn.addEventListener('click', () => {
+            const s = state[currentProduct];
+            s.parts.forEach((part, i) => part.processes.forEach(p => p.selected = i === 0));
+            s.activePart = 0;
+            render();
+        });
+
+        render();
+    </script>
 </body>
 </html>
