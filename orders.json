@@ -1,0 +1,10 @@
+[
+    { "orderNo": "PO-1042", "buyer": "H&M", "product": "Shirt", "qty": 5200, "delivery": "2026-01-10", "status": "In Production" },
+    { "orderNo": "PO-1043", "buyer": "Zara", "product": "Pant", "qty": 3800, "delivery": "2026-01-18", "status": "Pending" },
+    { "orderNo": "PO-1044", "buyer": "Uniqlo", "product": "T-Shirt", "qty": 12000, "delivery": "2025-12-30", "status": "In Production" },
+    { "orderNo": "PO-1045", "buyer": "Gap", "product": "Hoodie", "qty": 2500, "delivery": "2026-01-25", "status": "Pending" },
+    { "orderNo": "PO-1046", "buyer": "Walmart", "product": "Shorts", "qty": 8000, "delivery": "2025-12-20", "status": "Completed" },
+    { "orderNo": "PO-1047", "buyer": "Target", "product": "Jeans", "qty": 4200, "delivery": "2026-02-02", "status": "Pending" },
+    { "orderNo": "PO-1048", "buyer": "Lidl", "product": "Polo Shirt", "qty": 6500, "delivery": "2026-01-08", "status": "In Production" },
+    { "orderNo": "PO-1049", "buyer": "Kiabi", "product": "Jacket", "qty": 1800, "delivery": "2026-02-14", "status": "Pending" }
+]

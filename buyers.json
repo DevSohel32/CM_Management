@@ -1,0 +1,10 @@
+[
+    { "name": "H&M", "country": "Sweden", "contact": "Elin Svensson", "email": "elin.svensson@hm.example" },
+    { "name": "Zara", "country": "Spain", "contact": "Lucia Garcia", "email": "lucia.garcia@zara.example" },
+    { "name": "Uniqlo", "country": "Japan", "contact": "Kenji Sato", "email": "kenji.sato@uniqlo.example" },
+    { "name": "Gap", "country": "USA", "contact": "Mark Reyes", "email": "mark.reyes@gap.example" },
+    { "name": "Walmart", "country": "USA", "contact": "Sarah Lee", "email": "sarah.lee@walmart.example" },
+    { "name": "Target", "country": "USA", "contact": "David Kim", "email": "david.kim@target.example" },
+    { "name": "Lidl", "country": "Germany", "contact": "Anna Weber", "email": "anna.weber@lidl.example" },
+    { "name": "Kiabi", "country": "France", "contact": "Marie Dubois", "email": "marie.dubois@kiabi.example" }
+]

@@ -45,19 +45,19 @@
                     </svg>
                     Products
                 </a>
-                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                <a href="#" data-view="orders" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
                     <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M10 2a.75.75 0 0 1 .75.75v.5h3.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75v-12a.75.75 0 0 1 .75-.75h3.25v-.5A.75.75 0 0 1 10 2ZM7 6.75a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5H7Z" />
                     </svg>
                     Orders
                 </a>
-                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                <a href="#" data-view="buyers" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
                     <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M7 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm7.5 1a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM1.5 15.25A3.25 3.25 0 0 1 4.75 12h4.5a3.25 3.25 0 0 1 3.25 3.25v.5a2.25 2.25 0 0 1-2.25 2.25H3.75a2.25 2.25 0 0 1-2.25-2.25v-.5Zm12.6.5a3.7 3.7 0 0 0-.15-.85 2.8 2.8 0 0 0-.25-.55 3.23 3.23 0 0 1 1.8-.35h1a2.75 2.75 0 0 1 2.75 2.75v.5c0 .69-.56 1.25-1.25 1.25h-4c.02-.15.05-.3.05-.45v-.3Z" />
                     </svg>
                     Buyers
                 </a>
-                <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
+                <a href="#" data-view="reports" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-600 hover:bg-white/60">
                     <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
                         <path d="M12 2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h4Zm-8 7a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h1Zm13-4a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h1Z" />
                     </svg>
@@ -194,6 +194,138 @@
             <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
         </div>
 
+        <div id="ordersView" class="hidden lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+                <h2 class="text-xl font-bold">Orders</h2>
+                <span id="ordersCount" class="bg-brand/10 text-brand-dark text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
+                <button id="addOrderBtn" class="ml-auto btn-primary text-white font-semibold text-sm px-4 py-2 rounded-xl">+ Add Order</button>
+            </div>
+            <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                <div class="card-head text-white px-4 py-2.5 flex items-center justify-between gap-3">
+                    <h3 class="font-bold text-[17px]">Production Orders</h3>
+                    <span id="ordersMinutes" class="text-sm font-medium opacity-90"></span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-[15px]">
+                        <thead>
+                            <tr class="bg-tblhead text-slate-700">
+                                <th class="text-left font-semibold px-4 py-2.5">Order No</th>
+                                <th class="text-left font-semibold px-4 py-2.5">Buyer</th>
+                                <th class="text-left font-semibold px-4 py-2.5">Style</th>
+                                <th class="text-right font-semibold px-4 py-2.5">Qty</th>
+                                <th class="text-right font-semibold px-4 py-2.5">SMV/pc</th>
+                                <th class="text-right font-semibold px-4 py-2.5">Est. Minutes</th>
+                                <th class="text-left font-semibold px-4 py-2.5">Delivery</th>
+                                <th class="text-left font-semibold px-4 py-2.5">Status</th>
+                                <th class="px-4 py-2.5"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <div id="buyersView" class="hidden lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            <div class="flex flex-wrap items-center gap-3 mb-5">
+                <h2 class="text-xl font-bold">Buyers</h2>
+                <span id="buyersCount" class="bg-brand/10 text-brand-dark text-sm font-semibold px-2.5 py-0.5 rounded-full"></span>
+                <button id="addBuyerBtn" class="ml-auto btn-primary text-white font-semibold text-sm px-4 py-2 rounded-xl">+ Add Buyer</button>
+            </div>
+            <div id="buyersGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+        </div>
+
+        <div id="reportsView" class="hidden lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
+            <h2 class="text-xl font-bold mb-5">Reports</h2>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 2a.75.75 0 0 1 .75.75v.5h3.25a.75.75 0 0 1 .75.75v12a.75.75 0 0 1-.75.75H6a.75.75 0 0 1-.75-.75v-12a.75.75 0 0 1 .75-.75h3.25v-.5A.75.75 0 0 1 10 2ZM7 6.75a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h6a.75.75 0 0 0 0-1.5H7Zm0 3.5a.75.75 0 0 0 0 1.5h4a.75.75 0 0 0 0-1.5H7Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Total Orders</div>
+                        <div id="repOrders" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M10 1.75a.75.75 0 0 1 .37.1l6.5 3.5a.75.75 0 0 1-.74 1.3L10 3.35 3.87 6.65a.75.75 0 0 1-.74-1.3l6.5-3.5a.75.75 0 0 1 .37-.1ZM3 8.25A.75.75 0 0 1 3.75 7.5h12.5a.75.75 0 0 1 0 1.5H15.5v6h.75a.75.75 0 0 1 0 1.5h-12.5a.75.75 0 0 1 0-1.5h.75v-6h-.75A.75.75 0 0 1 3 8.25ZM6 9v6h2V9H6Zm4 0v6h2V9h-2Zm4 0v6h2V9h-2Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Total Qty (pcs)</div>
+                        <div id="repQty" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-brand/10 text-brand-dark flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm.75-13a.75.75 0 0 0-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 0 0 0-1.5h-3.25V5Z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Est. Minutes</div>
+                        <div id="repMinutes" class="text-2xl font-bold">0</div>
+                    </div>
+                </div>
+                <div class="glass rounded-2xl shadow-lg shadow-slate-400/20 p-5 flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center shrink-0">
+                        <svg class="w-6 h-6" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.7-9.29a1 1 0 0 0-1.4-1.42L9 11.6l-1.3-1.3a1 1 0 0 0-1.4 1.42l2 2a1 1 0 0 0 1.4 0l4-4Z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="text-sm text-slate-500 font-medium">Completed</div>
+                        <div id="repCompleted" class="text-2xl font-bold">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-5 mt-5">
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Order Quantity by Buyer</h3>
+                    <div class="p-4">
+                        <div class="relative h-72"><canvas id="qtyBuyerChart"></canvas></div>
+                    </div>
+                </section>
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Order Status</h3>
+                    <div class="p-4">
+                        <div class="relative h-72"><canvas id="statusChart"></canvas></div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Estimated Minutes by Style</h3>
+                    <div class="p-4">
+                        <div class="relative h-64"><canvas id="minProductChart"></canvas></div>
+                    </div>
+                </section>
+                <section class="glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col">
+                    <h3 class="card-head text-white font-bold px-4 py-2.5 text-[17px]">Buyer Summary</h3>
+                    <div class="flex-1 overflow-x-auto">
+                        <table class="w-full text-[15px]">
+                            <thead>
+                                <tr class="bg-tblhead text-slate-700">
+                                    <th class="text-left font-semibold px-4 py-2.5">Buyer</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Orders</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Qty</th>
+                                    <th class="text-right font-semibold px-4 py-2.5">Est. Minutes</th>
+                                </tr>
+                            </thead>
+                            <tbody id="repBuyerTable"></tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+
         <div id="calculatorView" class="hidden lg:min-h-0 lg:overflow-hidden lg:flex-1">
         <div class="lg:h-full lg:flex lg:flex-col">
         <div class="flex flex-wrap items-center gap-4 shrink-0">
@@ -288,6 +420,97 @@
                         <button id="editorCancel" class="px-4 py-2 text-sm font-semibold bg-white/70 border border-slate-300/60 rounded-xl hover:bg-white">Cancel</button>
                         <button id="editorSave" class="px-4 py-2 text-sm font-semibold btn-primary text-white rounded-xl">Save</button>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/40 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-4">
+            <div class="glass rounded-2xl shadow-2xl w-full max-w-md">
+                <div class="card-head text-white px-5 py-3 flex items-center justify-between rounded-t-2xl">
+                    <h3 class="font-bold text-[17px]">Add Order</h3>
+                    <button id="orderClose" class="text-white/80 hover:text-white" aria-label="Close">
+                        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="ordNo">Order No</label>
+                        <input id="ordNo" type="text" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="ordBuyer">Buyer</label>
+                        <input id="ordBuyer" type="text" list="buyerList" placeholder="e.g. H&M" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                        <datalist id="buyerList"></datalist>
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="ordProduct">Style (Product)</label>
+                        <select id="ordProduct" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer"></select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700" for="ordQty">Quantity (pcs)</label>
+                            <input id="ordQty" type="number" min="1" placeholder="5000" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700" for="ordDelivery">Delivery Date</label>
+                            <input id="ordDelivery" type="date" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="ordStatus">Status</label>
+                        <select id="ordStatus" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand cursor-pointer">
+                            <option>Pending</option>
+                            <option>In Production</option>
+                            <option>Completed</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="px-5 py-4 border-t border-white/70 flex justify-end gap-2">
+                    <button id="orderCancel" class="px-4 py-2 text-sm font-semibold bg-white/70 border border-slate-300/60 rounded-xl hover:bg-white">Cancel</button>
+                    <button id="orderSave" class="px-4 py-2 text-sm font-semibold btn-primary text-white rounded-xl">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="buyerModal" class="hidden fixed inset-0 z-50 bg-black/40 overflow-y-auto">
+        <div class="min-h-full flex items-start sm:items-center justify-center p-4">
+            <div class="glass rounded-2xl shadow-2xl w-full max-w-md">
+                <div class="card-head text-white px-5 py-3 flex items-center justify-between rounded-t-2xl">
+                    <h3 class="font-bold text-[17px]">Add Buyer</h3>
+                    <button id="buyerClose" class="text-white/80 hover:text-white" aria-label="Close">
+                        <svg class="w-5 h-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z" />
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-5 flex flex-col gap-3">
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="buyName">Buyer Name</label>
+                        <input id="buyName" type="text" placeholder="e.g. H&M" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700" for="buyCountry">Country</label>
+                            <input id="buyCountry" type="text" placeholder="e.g. Sweden" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+                        <div>
+                            <label class="text-sm font-semibold text-slate-700" for="buyContact">Contact Person</label>
+                            <input id="buyContact" type="text" placeholder="e.g. Elin Svensson" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="text-sm font-semibold text-slate-700" for="buyEmail">Email</label>
+                        <input id="buyEmail" type="email" placeholder="buyer@example.com" class="mt-1 w-full bg-white/70 border border-slate-300/60 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand">
+                    </div>
+                </div>
+                <div class="px-5 py-4 border-t border-white/70 flex justify-end gap-2">
+                    <button id="buyerCancel" class="px-4 py-2 text-sm font-semibold bg-white/70 border border-slate-300/60 rounded-xl hover:bg-white">Cancel</button>
+                    <button id="buyerSave" class="px-4 py-2 text-sm font-semibold btn-primary text-white rounded-xl">Save</button>
                 </div>
             </div>
         </div>

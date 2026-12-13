@@ -30,6 +30,40 @@ const editorClose = document.getElementById('editorClose');
 const editorCancel = document.getElementById('editorCancel');
 const editorSave = document.getElementById('editorSave');
 const editorDelete = document.getElementById('editorDelete');
+const ordersView = document.getElementById('ordersView');
+const ordersCount = document.getElementById('ordersCount');
+const ordersTable = document.getElementById('ordersTable');
+const ordersMinutes = document.getElementById('ordersMinutes');
+const addOrderBtn = document.getElementById('addOrderBtn');
+const orderModal = document.getElementById('orderModal');
+const orderClose = document.getElementById('orderClose');
+const orderCancel = document.getElementById('orderCancel');
+const orderSave = document.getElementById('orderSave');
+const ordNo = document.getElementById('ordNo');
+const ordBuyer = document.getElementById('ordBuyer');
+const ordProduct = document.getElementById('ordProduct');
+const ordQty = document.getElementById('ordQty');
+const ordDelivery = document.getElementById('ordDelivery');
+const ordStatus = document.getElementById('ordStatus');
+const buyersView = document.getElementById('buyersView');
+const buyersCount = document.getElementById('buyersCount');
+const buyersGrid = document.getElementById('buyersGrid');
+const addBuyerBtn = document.getElementById('addBuyerBtn');
+const buyerModal = document.getElementById('buyerModal');
+const buyerClose = document.getElementById('buyerClose');
+const buyerCancel = document.getElementById('buyerCancel');
+const buyerSave = document.getElementById('buyerSave');
+const buyName = document.getElementById('buyName');
+const buyCountry = document.getElementById('buyCountry');
+const buyContact = document.getElementById('buyContact');
+const buyEmail = document.getElementById('buyEmail');
+const reportsView = document.getElementById('reportsView');
+const repOrders = document.getElementById('repOrders');
+const repQty = document.getElementById('repQty');
+const repMinutes = document.getElementById('repMinutes');
+const repCompleted = document.getElementById('repCompleted');
+const repBuyerTable = document.getElementById('repBuyerTable');
+const buyerList = document.getElementById('buyerList');
 const navLinks = document.querySelectorAll('#sidebar nav a');
 
 const openSidebar = () => {
@@ -49,6 +83,9 @@ function showView(name) {
     dashboardView.classList.toggle('hidden', name !== 'dashboard');
     calculatorView.classList.toggle('hidden', name !== 'calculator');
     productsView.classList.toggle('hidden', name !== 'products');
+    ordersView.classList.toggle('hidden', name !== 'orders');
+    buyersView.classList.toggle('hidden', name !== 'buyers');
+    reportsView.classList.toggle('hidden', name !== 'reports');
     navLinks.forEach(a => {
         const active = a.dataset.view === name;
         a.classList.toggle('bg-brand/10', active);
@@ -81,6 +118,276 @@ let currentProduct = null;
 let barChart = null;
 let partDoughnut = null;
 let editingProduct = null;
+
+let ORDERS = [];
+const ORDERS_KEY = 'smvOrders';
+const persistOrders = () => localStorage.setItem(ORDERS_KEY, JSON.stringify(ORDERS));
+const STATUS_CLS = {
+    'Pending': 'bg-amber-500/15 text-amber-700',
+    'In Production': 'bg-blue-500/15 text-blue-700',
+    'Completed': 'bg-emerald-500/15 text-emerald-700'
+};
+const STATUS_COLOR = { 'Pending': '#fbbf24', 'In Production': '#3b82f6', 'Completed': '#34d399' };
+
+let BUYERS = [];
+const BUYERS_KEY = 'smvBuyers';
+const persistBuyers = () => localStorage.setItem(BUYERS_KEY, JSON.stringify(BUYERS));
+
+const orderMinutes = o => {
+    const parts = PRODUCTS[o.product];
+    return Math.round((parts ? productTotal(parts) : 0) * o.qty);
+};
+
+function orderStatsFor(buyerName) {
+    return ORDERS.filter(o => o.buyer === buyerName).reduce((s, o) => {
+        s.orders++;
+        s.qty += o.qty;
+        s.minutes += orderMinutes(o);
+        return s;
+    }, { orders: 0, qty: 0, minutes: 0 });
+}
+
+function buildBuyers() {
+    buyersCount.textContent = `${BUYERS.length} buyers`;
+    buyersGrid.innerHTML = '';
+    BUYERS.forEach((b, i) => {
+        const st = orderStatsFor(b.name);
+        const card = document.createElement('div');
+        card.className = 'glass rounded-2xl shadow-lg shadow-slate-400/20 overflow-hidden flex flex-col';
+        card.innerHTML = `
+            <div class="card-head text-white px-4 py-2.5 flex items-center justify-between gap-2">
+                <h3 class="font-bold text-[17px] truncate">${esc(b.name)}</h3>
+                <span class="text-xs font-medium bg-white/20 px-2 py-0.5 rounded-full whitespace-nowrap">${esc(b.country || '—')}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+                <div class="flex justify-between text-sm py-1 gap-2"><span class="text-slate-500 shrink-0">Contact</span><span class="font-medium text-right">${esc(b.contact || '—')}</span></div>
+                <div class="flex justify-between text-sm py-1 gap-2"><span class="text-slate-500 shrink-0">Email</span><span class="font-medium text-right truncate">${esc(b.email || '—')}</span></div>
+                <div class="flex justify-between text-sm py-1"><span class="text-slate-500">Orders</span><span class="font-semibold">${st.orders}</span></div>
+                <div class="flex justify-between text-sm py-1"><span class="text-slate-500">Total Qty</span><span class="font-semibold tabular-nums">${st.qty.toLocaleString()}</span></div>
+                <div class="flex justify-between text-sm py-1"><span class="text-slate-500">Est. Minutes</span><span class="font-bold text-brand-dark tabular-nums">${st.minutes.toLocaleString()}</span></div>
+                <button class="del-buyer mt-3 bg-white/70 border border-slate-300/60 text-slate-600 hover:bg-white hover:text-red-600 font-semibold text-sm py-2 rounded-xl">Remove</button>
+            </div>`;
+        card.querySelector('.del-buyer').addEventListener('click', () => {
+            BUYERS.splice(i, 1);
+            persistBuyers();
+            buildBuyers();
+        });
+        buyersGrid.appendChild(card);
+    });
+    buyerList.innerHTML = '';
+    new Set([...BUYERS.map(b => b.name), ...ORDERS.map(o => o.buyer)]).forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        buyerList.appendChild(opt);
+    });
+}
+
+function openBuyerModal() {
+    buyName.value = '';
+    buyCountry.value = '';
+    buyContact.value = '';
+    buyEmail.value = '';
+    buyerModal.classList.remove('hidden');
+    buyName.focus();
+}
+
+const closeBuyerModal = () => buyerModal.classList.add('hidden');
+
+addBuyerBtn.addEventListener('click', openBuyerModal);
+buyerClose.addEventListener('click', closeBuyerModal);
+buyerCancel.addEventListener('click', closeBuyerModal);
+buyerModal.addEventListener('click', e => { if (e.target === buyerModal) closeBuyerModal(); });
+
+buyerSave.addEventListener('click', () => {
+    const name = buyName.value.trim();
+    if (!name) { buyName.focus(); return; }
+    BUYERS.push({
+        name,
+        country: buyCountry.value.trim(),
+        contact: buyContact.value.trim(),
+        email: buyEmail.value.trim()
+    });
+    persistBuyers();
+    buildBuyers();
+    closeBuyerModal();
+});
+
+let repBuyerChart = null;
+let repStatusChart = null;
+let repMinChart = null;
+
+function initReports() {
+    repBuyerChart = new Chart(document.getElementById('qtyBuyerChart'), {
+        type: 'bar',
+        data: { labels: [], datasets: [{ label: 'Qty (pcs)', data: [], backgroundColor: '#3b82f6', borderRadius: 8 }] },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+        }
+    });
+    repStatusChart = new Chart(document.getElementById('statusChart'), {
+        type: 'doughnut',
+        data: { labels: [], datasets: [{ data: [], backgroundColor: [], borderWidth: 2, borderColor: '#fff' }] },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+    repMinChart = new Chart(document.getElementById('minProductChart'), {
+        type: 'bar',
+        data: { labels: [], datasets: [{ label: 'Est. Minutes', data: [], backgroundColor: '#34d399', borderRadius: 8 }] },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true }, x: { grid: { display: false } } }
+        }
+    });
+}
+
+function refreshReports() {
+    const totalQty = ORDERS.reduce((s, o) => s + o.qty, 0);
+    const totalMin = ORDERS.reduce((s, o) => s + orderMinutes(o), 0);
+    const done = ORDERS.filter(o => o.status === 'Completed').length;
+    repOrders.textContent = ORDERS.length;
+    repQty.textContent = totalQty.toLocaleString();
+    repMinutes.textContent = totalMin.toLocaleString();
+    repCompleted.textContent = (ORDERS.length ? Math.round(done / ORDERS.length * 100) : 0) + '%';
+
+    const byBuyer = {};
+    const byStatus = {};
+    const byProd = {};
+    ORDERS.forEach(o => {
+        byBuyer[o.buyer] = (byBuyer[o.buyer] || 0) + o.qty;
+        byStatus[o.status] = (byStatus[o.status] || 0) + 1;
+        byProd[o.product] = (byProd[o.product] || 0) + orderMinutes(o);
+    });
+
+    repBuyerChart.data.labels = Object.keys(byBuyer);
+    repBuyerChart.data.datasets[0].data = Object.values(byBuyer);
+    repBuyerChart.update();
+
+    repStatusChart.data.labels = Object.keys(byStatus);
+    repStatusChart.data.datasets[0].data = Object.values(byStatus);
+    repStatusChart.data.datasets[0].backgroundColor = repStatusChart.data.labels.map(l => STATUS_COLOR[l] || '#94a3b8');
+    repStatusChart.update();
+
+    repMinChart.data.labels = Object.keys(byProd);
+    repMinChart.data.datasets[0].data = Object.values(byProd);
+    repMinChart.update();
+
+    repBuyerTable.innerHTML = '';
+    Object.keys(byBuyer).forEach(b => {
+        const st = orderStatsFor(b);
+        const tr = document.createElement('tr');
+        tr.className = 'border-t border-slate-100';
+        [b, st.orders, st.qty.toLocaleString(), st.minutes.toLocaleString()].forEach((v, i) => {
+            const td = document.createElement('td');
+            td.className = i === 0 ? 'px-4 py-2.5 font-medium' : 'px-4 py-2.5 text-right tabular-nums';
+            td.textContent = v;
+            tr.appendChild(td);
+        });
+        repBuyerTable.appendChild(tr);
+    });
+}
+
+function refreshOrderData() {
+    buildOrders();
+    buildBuyers();
+    if (repBuyerChart) refreshReports();
+}
+
+function buildOrders() {
+    ordersCount.textContent = `${ORDERS.length} orders`;
+    ordersTable.innerHTML = '';
+    let totalMin = 0;
+    ORDERS.forEach((o, i) => {
+        const parts = PRODUCTS[o.product];
+        const smv = parts ? productTotal(parts) : 0;
+        const mins = Math.round(smv * o.qty);
+        totalMin += mins;
+
+        const tr = document.createElement('tr');
+        tr.className = 'border-t border-slate-100 hover:bg-white/50';
+        const cells = [
+            { v: o.orderNo, cls: 'px-4 py-2.5 font-semibold' },
+            { v: o.buyer, cls: 'px-4 py-2.5 font-medium' },
+            { v: o.product, cls: 'px-4 py-2.5' },
+            { v: Number(o.qty).toLocaleString(), cls: 'px-4 py-2.5 text-right tabular-nums' },
+            { v: fmt(smv), cls: 'px-4 py-2.5 text-right tabular-nums' },
+            { v: mins.toLocaleString(), cls: 'px-4 py-2.5 text-right tabular-nums' },
+            { v: o.delivery, cls: 'px-4 py-2.5' }
+        ];
+        cells.forEach(c => {
+            const td = document.createElement('td');
+            td.className = c.cls;
+            td.textContent = c.v;
+            tr.appendChild(td);
+        });
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'px-4 py-2.5';
+        tdStatus.innerHTML = `<span class="text-xs font-semibold px-2.5 py-1 rounded-full ${STATUS_CLS[o.status] || 'bg-slate-100 text-slate-600'}">${esc(o.status)}</span>`;
+        const tdDel = document.createElement('td');
+        tdDel.className = 'px-4 py-2.5 text-right';
+        const del = document.createElement('button');
+        del.className = 'text-slate-400 hover:text-red-600 p-1';
+        del.title = 'Delete order';
+        del.innerHTML = X_ICON;
+        del.addEventListener('click', () => {
+            ORDERS.splice(i, 1);
+            persistOrders();
+            refreshOrderData();
+        });
+        tdDel.appendChild(del);
+        tr.append(tdStatus, tdDel);
+        ordersTable.appendChild(tr);
+    });
+    ordersMinutes.textContent = `Total: ${totalMin.toLocaleString()} min`;
+}
+
+function openOrderModal() {
+    ordProduct.innerHTML = '';
+    Object.keys(PRODUCTS).forEach(n => {
+        const opt = document.createElement('option');
+        opt.value = n;
+        opt.textContent = n;
+        ordProduct.appendChild(opt);
+    });
+    const nextNo = 1040 + ORDERS.length + 1;
+    ordNo.value = `PO-${nextNo}`;
+    ordBuyer.value = '';
+    ordQty.value = '';
+    ordDelivery.value = new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10);
+    ordStatus.value = 'Pending';
+    orderModal.classList.remove('hidden');
+    ordBuyer.focus();
+}
+
+const closeOrderModal = () => orderModal.classList.add('hidden');
+
+addOrderBtn.addEventListener('click', openOrderModal);
+orderClose.addEventListener('click', closeOrderModal);
+orderCancel.addEventListener('click', closeOrderModal);
+orderModal.addEventListener('click', e => { if (e.target === orderModal) closeOrderModal(); });
+
+orderSave.addEventListener('click', () => {
+    const buyer = ordBuyer.value.trim();
+    if (!buyer) { ordBuyer.focus(); return; }
+    ORDERS.push({
+        orderNo: ordNo.value.trim() || `PO-${Date.now() % 10000}`,
+        buyer,
+        product: ordProduct.value,
+        qty: Math.max(1, parseInt(ordQty.value) || 1),
+        delivery: ordDelivery.value,
+        status: ordStatus.value
+    });
+    persistOrders();
+    refreshOrderData();
+    closeOrderModal();
+});
 
 function renderParts() {
     const s = state[currentProduct];
@@ -430,6 +737,7 @@ function refreshAll() {
     refreshProductSelect();
     buildProducts();
     refreshDashboard();
+    refreshOrderData();
     render();
 }
 
@@ -494,11 +802,22 @@ function init(products) {
     initDashboard();
     refreshDashboard();
     buildProducts();
+    initReports();
+    refreshOrderData();
 
     const hashView = location.hash.slice(1);
-    if (['dashboard', 'products', 'calculator'].includes(hashView)) showView(hashView);
+    if (['dashboard', 'products', 'orders', 'buyers', 'reports', 'calculator'].includes(hashView)) showView(hashView);
 }
 
 const stored = localStorage.getItem(STORAGE_KEY);
-(stored ? Promise.resolve(JSON.parse(stored)) : fetch('data.json').then(res => res.json()))
-    .then(init);
+const storedOrders = localStorage.getItem(ORDERS_KEY);
+const storedBuyers = localStorage.getItem(BUYERS_KEY);
+Promise.all([
+    stored ? Promise.resolve(JSON.parse(stored)) : fetch('data.json').then(res => res.json()),
+    storedOrders ? Promise.resolve(JSON.parse(storedOrders)) : fetch('orders.json').then(res => res.json()),
+    storedBuyers ? Promise.resolve(JSON.parse(storedBuyers)) : fetch('buyers.json').then(res => res.json())
+]).then(([products, orders, buyers]) => {
+    ORDERS = orders;
+    BUYERS = buyers;
+    init(products);
+});
